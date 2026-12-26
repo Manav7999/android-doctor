@@ -513,15 +513,18 @@ public class MainActivity extends Activity {
         navTestsIcon.setBackgroundResource(tab == TAB_TESTS ? R.drawable.nav_icon_pill : android.R.color.transparent);
 
         if (tab == TAB_SCAN) {
-            btnHeaderAction.setText("Scan");
+            btnHeaderAction.setVisibility(View.GONE);
             tvHeaderSub.setText("Real-time Device Diagnostics");
         } else if (tab == TAB_APPS) {
+            btnHeaderAction.setVisibility(View.VISIBLE);
             btnHeaderAction.setText("Refresh");
             tvHeaderSub.setText("Manage Apps & Known Bloatware");
         } else if (tab == TAB_APKS) {
+            btnHeaderAction.setVisibility(View.VISIBLE);
             btnHeaderAction.setText("Rescan");
             tvHeaderSub.setText("APK Compatibility & Cleanup");
         } else {
+            btnHeaderAction.setVisibility(View.VISIBLE);
             btnHeaderAction.setText("Reload");
             tvHeaderSub.setText("Hardware Tests & Sensors");
         }
