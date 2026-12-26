@@ -1,0 +1,18 @@
+# Build outputs
+build/
+*.class
+*.dex
+*.jar
+
+# Signing keystores (NEVER commit private keys!)
+*.keystore
+*.jks
+
+# Vercel local link metadata
+.vercel/
+site/.vercel/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+*.log
