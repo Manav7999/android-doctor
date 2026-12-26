@@ -30,7 +30,7 @@ public class SplashActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
-        root.setBackgroundColor(Color.parseColor("#1F1F1F"));
+        root.setBackgroundColor(Color.parseColor("#0D0D0D"));
 
         final HeartbeatView pulseView = new HeartbeatView(this);
         float d = getResources().getDisplayMetrics().density;
@@ -101,12 +101,12 @@ public class SplashActivity extends Activity {
         HeartbeatView(Context ctx) {
             super(ctx);
             float d = ctx.getResources().getDisplayMetrics().density;
-            linePaint.setColor(Color.parseColor("#C25A4E"));
+            linePaint.setColor(Color.parseColor("#FF6B1A"));
             linePaint.setStyle(Paint.Style.STROKE);
             linePaint.setStrokeWidth(3.2f * d);
             linePaint.setStrokeJoin(Paint.Join.ROUND);
             linePaint.setStrokeCap(Paint.Cap.ROUND);
-            maskPaint.setColor(Color.parseColor("#1F1F1F"));
+            maskPaint.setColor(Color.parseColor("#0D0D0D"));
             maskPaint.setStyle(Paint.Style.FILL);
         }
 
@@ -129,7 +129,7 @@ public class SplashActivity extends Activity {
 
         @Override
         protected void onDraw(Canvas canvas) {
-            canvas.drawColor(Color.parseColor("#1F1F1F"));
+            canvas.drawColor(Color.parseColor("#0D0D0D"));
             canvas.drawPath(path, linePaint);
 
             float w = getWidth();

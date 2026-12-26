@@ -420,6 +420,15 @@ public class MainActivity extends Activity {
             }
         });
 
+        View heroSec = findViewById(R.id.btnHeroSecurity);
+        if (heroSec != null) {
+            heroSec.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    startActivity(new Intent(MainActivity.this, SecurityActivity.class));
+                }
+            });
+        }
+
         findViewById(R.id.btnNetworkDoctor).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 runNetworkDoctorDialog();
@@ -469,12 +478,17 @@ public class MainActivity extends Activity {
         tabApks.setVisibility(tab == TAB_APKS ? View.VISIBLE : View.GONE);
         tabTests.setVisibility(tab == TAB_TESTS ? View.VISIBLE : View.GONE);
 
-        int active = Color.parseColor("#C25A4E");
-        int inactive = Color.parseColor("#A3A3A3");
-        navScan.setTextColor(tab == TAB_SCAN ? active : inactive);
-        navApps.setTextColor(tab == TAB_APPS ? active : inactive);
-        navApks.setTextColor(tab == TAB_APKS ? active : inactive);
-        navTests.setTextColor(tab == TAB_TESTS ? active : inactive);
+        int activeText = Color.parseColor("#FFFFFF");
+        int inactiveText = Color.parseColor("#8E8E93");
+        navScan.setTextColor(tab == TAB_SCAN ? activeText : inactiveText);
+        navApps.setTextColor(tab == TAB_APPS ? activeText : inactiveText);
+        navApks.setTextColor(tab == TAB_APKS ? activeText : inactiveText);
+        navTests.setTextColor(tab == TAB_TESTS ? activeText : inactiveText);
+
+        navScan.setBackgroundResource(tab == TAB_SCAN ? R.drawable.btn_orb_orange : android.R.color.transparent);
+        navApps.setBackgroundResource(tab == TAB_APPS ? R.drawable.btn_orb_orange : android.R.color.transparent);
+        navApks.setBackgroundResource(tab == TAB_APKS ? R.drawable.btn_orb_orange : android.R.color.transparent);
+        navTests.setBackgroundResource(tab == TAB_TESTS ? R.drawable.btn_orb_orange : android.R.color.transparent);
 
         if (tab == TAB_SCAN) {
             btnHeaderAction.setText("Scan");

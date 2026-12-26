@@ -38,13 +38,13 @@ public class SecurityActivity extends Activity {
         float d = getResources().getDisplayMetrics().density;
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.parseColor("#1F1F1F"));
+        root.setBackgroundColor(Color.parseColor("#0D0D0D"));
 
         // Top Bar
         LinearLayout topBar = new LinearLayout(this);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
-        topBar.setBackgroundColor(Color.parseColor("#262626"));
+        topBar.setBackgroundColor(Color.parseColor("#0D0D0D"));
         topBar.setPadding((int) (12 * d), (int) (12 * d), (int) (16 * d), (int) (12 * d));
 
         Button btnBack = new Button(this);
@@ -406,9 +406,9 @@ public class SecurityActivity extends Activity {
                 botColor = Color.parseColor("#B71C1C");
                 rimColor = Color.parseColor("#FFCDD2");
             } else {
-                topColor = Color.parseColor("#C25A4E");
-                botColor = Color.parseColor("#7E322A");
-                rimColor = Color.parseColor("#E5A39B");
+                topColor = Color.parseColor("#FF8A00");
+                botColor = Color.parseColor("#E8431B");
+                rimColor = Color.parseColor("#FFD2B5");
             }
 
             // Show subtle pulse ring ONLY while actively scanning (no static overlapping circle!)
