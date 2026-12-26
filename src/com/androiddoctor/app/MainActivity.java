@@ -273,8 +273,7 @@ public class MainActivity extends Activity {
         btnHeaderAction.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 if (currentTab == TAB_SCAN) {
-                    runFullScan();
-                    Toast.makeText(MainActivity.this, "Full scan complete!", Toast.LENGTH_SHORT).show();
+                    runFullScan(true);
                 } else if (currentTab == TAB_APPS) {
                     loadAppsAsync();
                 } else if (currentTab == TAB_APKS) {
@@ -511,6 +510,10 @@ public class MainActivity extends Activity {
     }
 
     private void runFullScan() {
+        runFullScan(false);
+    }
+
+    private void runFullScan(final boolean showPopup) {
         issues.clear();
         int score = 100;
 
@@ -814,6 +817,9 @@ public class MainActivity extends Activity {
                         }
                         applyScoreUi(finalScore);
                         issueAdapter.notifyDataSetChanged();
+                        if (showPopup) {
+                            showScanCompleteDialog(finalScore, scanned.size(), fBugApks);
+                        }
                     }
                 });
             }
@@ -822,6 +828,37 @@ public class MainActivity extends Activity {
         applyScoreUi(score);
         issueAdapter.notifyDataSetChanged();
         scanJunkAsync();
+    }
+
+    private void showScanCompleteDialog(int finalScore, int apkCount, int bugApks) {
+        int actionCount = 0;
+        for (DiagnosticIssue d : issues) {
+            if (d.severity != DiagnosticIssue.SEVERITY_OK) actionCount++;
+        }
+        String title = actionCount == 0
+                ? "Everything Looks Great!"
+                : "Scan Complete (" + finalScore + "/100)";
+        String msg;
+        if (actionCount == 0) {
+            msg = "Health Score: " + finalScore + "/100\n\n"
+                    + "Your device is healthy, smooth, and running properly.\n"
+                    + "• RAM: " + tvStatRam.getText() + "\n"
+                    + "• Storage: " + tvStatStorage.getText() + "\n"
+                    + "• Battery: " + tvStatBattery.getText();
+        } else {
+            msg = "Health Score: " + finalScore + "/100\n"
+                    + actionCount + " item(s) need attention:\n\n"
+                    + "• RAM: " + tvStatRam.getText() + "\n"
+                    + "• Storage: " + tvStatStorage.getText() + "\n"
+                    + "• Battery: " + tvStatBattery.getText() + "\n"
+                    + "• APKs checked: " + apkCount
+                    + (bugApks > 0 ? " (" + bugApks + " LayerDrawable bug)" : "");
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(msg)
+                .setPositiveButton("Got It", null)
+                .show();
     }
 
     private void applyScoreUi(int rawScore) {
