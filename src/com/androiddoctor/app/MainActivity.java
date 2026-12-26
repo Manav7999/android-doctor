@@ -161,7 +161,6 @@ public class MainActivity extends Activity {
 
         switchTab(TAB_SCAN);
         loadAppsAsync();
-        scanApks();
         runFullScan();
         loadHardwareReport();
         handleIncomingIntent(getIntent());
@@ -770,36 +769,57 @@ public class MainActivity extends Activity {
                     new Runnable() { @Override public void run() { switchTab(TAB_APKS); } }));
         }
 
-        // 8. Leftover APKs & ColorOS LayerDrawable Bug check
-        scanApks();
-        int bugApks = 0;
-        long apkBytes = 0;
-        for (ApkEntry e : apkList) {
-            apkBytes += e.fileSize;
-            if (e.hasLayerIconBug) bugApks++;
-        }
-        if (bugApks > 0) {
-            score -= 10;
-            issues.add(new DiagnosticIssue(
-                    bugApks + " APK(s) with LayerDrawable Bug",
-                    "Older ColorOS/Oppo installers in APKs par bina error dikhaye band ho jate hain. APKs tab dekho.",
-                    "View",
-                    DiagnosticIssue.SEVERITY_CRITICAL,
-                    new Runnable() { @Override public void run() { switchTab(TAB_APKS); } }));
-        }
-        if (!apkList.isEmpty()) {
-            issues.add(new DiagnosticIssue(
-                    apkList.size() + " Leftover APK(s) (" + formatSize(apkBytes) + ")",
-                    "Install hone ke baad purani APK files delete karke storage bacha sakte ho.",
-                    "Manage",
-                    DiagnosticIssue.SEVERITY_WARN,
-                    new Runnable() { @Override public void run() { switchTab(TAB_APKS); } }));
-        }
+        // 8. Leftover APKs & ColorOS LayerDrawable Bug check (non-blocking async!)
+        final int baseScore = score;
+        final List<DiagnosticIssue> baseIssues = new ArrayList<DiagnosticIssue>(issues);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final List<ApkEntry> scanned = collectApkEntries();
+                int bugApks = 0;
+                long apkBytes = 0;
+                for (ApkEntry e : scanned) {
+                    apkBytes += e.fileSize;
+                    if (e.hasLayerIconBug) bugApks++;
+                }
+                final int fBugApks = bugApks;
+                final long fApkBytes = apkBytes;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        updateApkListUi(scanned, fBugApks);
+                        int finalScore = baseScore;
+                        issues.clear();
+                        issues.addAll(baseIssues);
+                        if (fBugApks > 0) {
+                            finalScore -= 10;
+                            issues.add(new DiagnosticIssue(
+                                    fBugApks + " APK(s) with LayerDrawable Bug",
+                                    "Older ColorOS/Oppo installers in APKs par bina error dikhaye band ho jate hain. APKs tab dekho.",
+                                    "View",
+                                    DiagnosticIssue.SEVERITY_CRITICAL,
+                                    new Runnable() { @Override public void run() { switchTab(TAB_APKS); } }));
+                        }
+                        if (!scanned.isEmpty()) {
+                            issues.add(new DiagnosticIssue(
+                                    scanned.size() + " Leftover APK(s) (" + formatSize(fApkBytes) + ")",
+                                    "Install hone ke baad purani APK files delete karke storage bacha sakte ho.",
+                                    "Manage",
+                                    DiagnosticIssue.SEVERITY_WARN,
+                                    new Runnable() { @Override public void run() { switchTab(TAB_APKS); } }));
+                        }
+                        applyScoreUi(finalScore);
+                        issueAdapter.notifyDataSetChanged();
+                    }
+                });
+            }
+        }).start();
 
-        // Clamp score & update animated colored progress ring
-        if (score < 0) score = 0;
-        if (score > 100) score = 100;
+        applyScoreUi(score);
+        issueAdapter.notifyDataSetChanged();
+        scanJunkAsync();
+    }
 
+    private void applyScoreUi(int rawScore) {
+        int score = Math.max(0, Math.min(100, rawScore));
         int scoreColor;
         String label;
         if (score >= 80) {
@@ -822,9 +842,6 @@ public class MainActivity extends Activity {
         tvIssueSummary.setText(actionCount == 0
                 ? "No major issues found!"
                 : actionCount + " issue(s) need attention");
-
-        issueAdapter.notifyDataSetChanged();
-        scanJunkAsync();
     }
 
     private void scanJunkAsync() {
@@ -979,7 +996,26 @@ public class MainActivity extends Activity {
     }
 
     private void scanApks() {
-        apkList.clear();
+        tvApkSummary.setText("Scanning APK files...");
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final List<ApkEntry> scanned = collectApkEntries();
+                int bugs = 0;
+                for (ApkEntry e : scanned) {
+                    if (e.hasLayerIconBug) bugs++;
+                }
+                final int fBugs = bugs;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        updateApkListUi(scanned, fBugs);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private List<ApkEntry> collectApkEntries() {
+        List<ApkEntry> out = new ArrayList<ApkEntry>();
         List<File> files = new ArrayList<File>();
         collectApks(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), files);
         collectApks(Environment.getExternalStorageDirectory(), files);
@@ -992,13 +1028,15 @@ public class MainActivity extends Activity {
             }
         });
 
-        int bugs = 0;
         for (File f : arr) {
-            ApkEntry entry = inspectApk(f);
-            if (entry.hasLayerIconBug) bugs++;
-            apkList.add(entry);
+            out.add(inspectApk(f));
         }
+        return out;
+    }
 
+    private void updateApkListUi(List<ApkEntry> scanned, int bugs) {
+        apkList.clear();
+        apkList.addAll(scanned);
         apkAdapter.notifyDataSetChanged();
         if (apkList.isEmpty()) {
             listApks.setVisibility(View.GONE);
@@ -1550,7 +1588,11 @@ public class MainActivity extends Activity {
         return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
     }
 
-    // ---------------- ADAPTERS ----------------
+    // ---------------- ADAPTERS (ViewHolder cached for 60/120fps scrolling) ----------------
+
+    private static class IssueVH {
+        View sev; TextView title, desc; Button btn;
+    }
 
     private class IssueAdapter extends BaseAdapter {
         @Override public int getCount() { return issues.size(); }
@@ -1559,38 +1601,46 @@ public class MainActivity extends Activity {
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
+            IssueVH h;
             if (convertView == null) {
                 convertView = LayoutInflater.from(MainActivity.this).inflate(R.layout.item_issue, parent, false);
+                h = new IssueVH();
+                h.sev = convertView.findViewById(R.id.viewSeverity);
+                h.title = (TextView) convertView.findViewById(R.id.tvIssueTitle);
+                h.desc = (TextView) convertView.findViewById(R.id.tvIssueDesc);
+                h.btn = (Button) convertView.findViewById(R.id.btnIssueFix);
+                convertView.setTag(h);
+            } else {
+                h = (IssueVH) convertView.getTag();
             }
             final DiagnosticIssue d = issues.get(position);
-            View sev = convertView.findViewById(R.id.viewSeverity);
-            TextView title = (TextView) convertView.findViewById(R.id.tvIssueTitle);
-            TextView desc = (TextView) convertView.findViewById(R.id.tvIssueDesc);
-            Button btn = (Button) convertView.findViewById(R.id.btnIssueFix);
-
-            title.setText(d.title);
-            desc.setText(d.description);
-            btn.setText(d.actionLabel);
+            h.title.setText(d.title);
+            h.desc.setText(d.description);
+            h.btn.setText(d.actionLabel);
 
             if (d.severity == DiagnosticIssue.SEVERITY_CRITICAL) {
-                sev.setBackgroundColor(Color.parseColor("#EF5350"));
-                btn.setBackgroundResource(R.drawable.btn_danger);
+                h.sev.setBackgroundColor(Color.parseColor("#EF5350"));
+                h.btn.setBackgroundResource(R.drawable.btn_danger);
             } else if (d.severity == DiagnosticIssue.SEVERITY_WARN) {
-                sev.setBackgroundColor(Color.parseColor("#FFA726"));
-                btn.setBackgroundResource(R.drawable.btn_warn);
+                h.sev.setBackgroundColor(Color.parseColor("#FFA726"));
+                h.btn.setBackgroundResource(R.drawable.btn_warn);
             } else {
-                sev.setBackgroundColor(Color.parseColor("#4CAF50"));
-                btn.setBackgroundResource(R.drawable.btn_dark);
+                h.sev.setBackgroundColor(Color.parseColor("#4CAF50"));
+                h.btn.setBackgroundResource(R.drawable.btn_dark);
             }
 
-            btn.setVisibility(d.action != null ? View.VISIBLE : View.INVISIBLE);
-            btn.setOnClickListener(new View.OnClickListener() {
+            h.btn.setVisibility(d.action != null ? View.VISIBLE : View.INVISIBLE);
+            h.btn.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     if (d.action != null) d.action.run();
                 }
             });
             return convertView;
         }
+    }
+
+    private static class AppVH {
+        ImageView icon; TextView lbl, pkg, badge; Button btn;
     }
 
     private class AppAdapter extends BaseAdapter {
@@ -1600,39 +1650,47 @@ public class MainActivity extends Activity {
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
+            AppVH h;
             if (convertView == null) {
                 convertView = LayoutInflater.from(MainActivity.this).inflate(R.layout.item_app, parent, false);
+                h = new AppVH();
+                h.icon = (ImageView) convertView.findViewById(R.id.imgAppIcon);
+                h.lbl = (TextView) convertView.findViewById(R.id.tvAppLabel);
+                h.pkg = (TextView) convertView.findViewById(R.id.tvAppPkg);
+                h.badge = (TextView) convertView.findViewById(R.id.tvAppBadge);
+                h.btn = (Button) convertView.findViewById(R.id.btnAppManage);
+                convertView.setTag(h);
+            } else {
+                h = (AppVH) convertView.getTag();
             }
             final AppEntry a = filteredApps.get(position);
-            ImageView icon = (ImageView) convertView.findViewById(R.id.imgAppIcon);
-            TextView lbl = (TextView) convertView.findViewById(R.id.tvAppLabel);
-            TextView pkg = (TextView) convertView.findViewById(R.id.tvAppPkg);
-            TextView badge = (TextView) convertView.findViewById(R.id.tvAppBadge);
-            Button btn = (Button) convertView.findViewById(R.id.btnAppManage);
-
-            if (a.icon != null) icon.setImageDrawable(a.icon);
-            else icon.setImageResource(R.drawable.ic_launcher);
-            lbl.setText(a.label);
-            pkg.setText(a.packageName + (a.versionName.isEmpty() ? "" : "  •  v" + a.versionName));
+            if (a.icon != null) h.icon.setImageDrawable(a.icon);
+            else h.icon.setImageResource(R.drawable.ic_launcher);
+            h.lbl.setText(a.label);
+            h.pkg.setText(a.packageName + (a.versionName.isEmpty() ? "" : "  •  v" + a.versionName));
 
             if (a.isBloat) {
-                badge.setText("KNOWN BLOATWARE / TELEMETRY");
-                badge.setTextColor(Color.parseColor("#FFA726"));
+                h.badge.setText("KNOWN BLOATWARE / TELEMETRY");
+                h.badge.setTextColor(Color.parseColor("#FFA726"));
             } else if (a.isSystem) {
-                badge.setText("SYSTEM APP");
-                badge.setTextColor(Color.parseColor("#A3A3A3"));
+                h.badge.setText("SYSTEM APP");
+                h.badge.setTextColor(Color.parseColor("#8E8E93"));
             } else {
-                badge.setText("USER APP");
-                badge.setTextColor(Color.parseColor("#C25A4E"));
+                h.badge.setText("USER APP");
+                h.badge.setTextColor(Color.parseColor("#FF8A00"));
             }
 
             View.OnClickListener open = new View.OnClickListener() {
                 @Override public void onClick(View v) { openAppInfo(a.packageName); }
             };
-            btn.setOnClickListener(open);
+            h.btn.setOnClickListener(open);
             convertView.setOnClickListener(open);
             return convertView;
         }
+    }
+
+    private static class ApkVH {
+        ImageView icon; TextView name, meta, status; Button btnInstall, btnDelete;
     }
 
     private class ApkAdapter extends BaseAdapter {
@@ -1642,43 +1700,47 @@ public class MainActivity extends Activity {
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
+            ApkVH h;
             if (convertView == null) {
                 convertView = LayoutInflater.from(MainActivity.this).inflate(R.layout.item_apk, parent, false);
+                h = new ApkVH();
+                h.icon = (ImageView) convertView.findViewById(R.id.imgApkIcon);
+                h.name = (TextView) convertView.findViewById(R.id.tvApkName);
+                h.meta = (TextView) convertView.findViewById(R.id.tvApkMeta);
+                h.status = (TextView) convertView.findViewById(R.id.tvApkStatus);
+                h.btnInstall = (Button) convertView.findViewById(R.id.btnApkInstall);
+                h.btnDelete = (Button) convertView.findViewById(R.id.btnApkDelete);
+                convertView.setTag(h);
+            } else {
+                h = (ApkVH) convertView.getTag();
             }
             final ApkEntry e = apkList.get(position);
-            ImageView icon = (ImageView) convertView.findViewById(R.id.imgApkIcon);
-            TextView name = (TextView) convertView.findViewById(R.id.tvApkName);
-            TextView meta = (TextView) convertView.findViewById(R.id.tvApkMeta);
-            TextView status = (TextView) convertView.findViewById(R.id.tvApkStatus);
-            Button btnInstall = (Button) convertView.findViewById(R.id.btnApkInstall);
-            Button btnDelete = (Button) convertView.findViewById(R.id.btnApkDelete);
-
-            if (e.icon != null) icon.setImageDrawable(e.icon);
-            else icon.setImageResource(R.drawable.ic_launcher);
-            name.setText(e.appName);
-            meta.setText(formatSize(e.fileSize) + (e.valid ? "  •  v" + e.versionName + "  •  " + e.packageName : "  •  " + e.file.getName()));
+            if (e.icon != null) h.icon.setImageDrawable(e.icon);
+            else h.icon.setImageResource(R.drawable.ic_launcher);
+            h.name.setText(e.appName);
+            h.meta.setText(formatSize(e.fileSize) + (e.valid ? "  •  v" + e.versionName + "  •  " + e.packageName : "  •  " + e.file.getName()));
 
             if (!e.valid) {
-                status.setText("INVALID / CORRUPT APK");
-                status.setTextColor(Color.parseColor("#EF5350"));
-                btnInstall.setText("Info");
-                btnInstall.setBackgroundResource(R.drawable.btn_dark);
+                h.status.setText("INVALID / CORRUPT APK");
+                h.status.setTextColor(Color.parseColor("#EF5350"));
+                h.btnInstall.setText("Info");
+                h.btnInstall.setBackgroundResource(R.drawable.btn_dark);
             } else if (e.hasLayerIconBug) {
-                status.setText("LAYER ICON BUG (" + e.iconClassName + ")");
-                status.setTextColor(Color.parseColor("#FFA726"));
-                btnInstall.setText("Details");
-                btnInstall.setBackgroundResource(R.drawable.btn_warn);
+                h.status.setText("LAYER ICON BUG (" + e.iconClassName + ")");
+                h.status.setTextColor(Color.parseColor("#FFA726"));
+                h.btnInstall.setText("Details");
+                h.btnInstall.setBackgroundResource(R.drawable.btn_warn);
             } else {
-                status.setText("OK - READY TO INSTALL");
-                status.setTextColor(Color.parseColor("#EAEAEA"));
-                btnInstall.setText("Install");
-                btnInstall.setBackgroundResource(R.drawable.btn_teal);
+                h.status.setText("OK - READY TO INSTALL");
+                h.status.setTextColor(Color.parseColor("#4CAF50"));
+                h.btnInstall.setText("Install");
+                h.btnInstall.setBackgroundResource(R.drawable.btn_teal);
             }
 
-            btnInstall.setOnClickListener(new View.OnClickListener() {
+            h.btnInstall.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { handleApkInstall(e); }
             });
-            btnDelete.setOnClickListener(new View.OnClickListener() {
+            h.btnDelete.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle("Delete APK?")

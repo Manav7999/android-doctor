@@ -186,7 +186,6 @@ public class SecurityActivity extends Activity {
         new Thread(new Runnable() {
             @Override public void run() {
                 final SecurityScanner.Report report = SecurityScanner.scan(SecurityActivity.this);
-                try { Thread.sleep(750); } catch (InterruptedException ignored) {}
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         renderReport(report);

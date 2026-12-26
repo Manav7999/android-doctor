@@ -64,7 +64,7 @@ public class SplashActivity extends Activity {
             public void run() {
                 openMain();
             }
-        }, 1850);
+        }, 1450);
     }
 
     private void openMain() {
