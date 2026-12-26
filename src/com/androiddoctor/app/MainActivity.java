@@ -1038,7 +1038,7 @@ public class MainActivity extends Activity {
                             btnCleanJunk.setText("Clean");
                             if (liquidJunk != null) liquidJunk.setFillPercent(10);
                         } else {
-                            tvJunkStatus.setText(items + " items\n" + formatSize(report.getTotalBytes()) + " junk");
+                            tvJunkStatus.setText(items + " items • " + formatSize(report.getTotalBytes()));
                             btnCleanJunk.setText("Clean Junk");
                             if (liquidJunk != null) liquidJunk.setFillPercent(Math.min(88, 22 + items));
                         }

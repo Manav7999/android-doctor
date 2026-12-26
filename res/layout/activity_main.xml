@@ -315,42 +315,48 @@
                             android:layout_height="match_parent"
                             android:orientation="vertical"
                             android:gravity="center_vertical"
-                            android:padding="12dp">
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="8dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="DEEP JUNK"
                                 android:textColor="#FFD5C2"
-                                android:textSize="11sp"
+                                android:textSize="10.5sp"
                                 android:textStyle="bold"
                                 android:letterSpacing="0.06" />
 
                             <TextView
                                 android:id="@+id/tvJunkStatus"
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Scanning..."
                                 android:textColor="#FFFFFF"
-                                android:textSize="12.5sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
-                                android:layout_marginTop="4dp"
-                                android:maxLines="2"
-                                android:ellipsize="end" />
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:layout_marginTop="2dp" />
 
                             <Button
                                 android:id="@+id/btnCleanJunk"
                                 android:layout_width="match_parent"
-                                android:layout_height="34dp"
+                                android:layout_height="32dp"
                                 android:text="Clean Junk"
                                 android:textAllCaps="false"
                                 android:textColor="#FFFFFF"
-                                android:textSize="12sp"
+                                android:textSize="11.5sp"
                                 android:textStyle="bold"
                                 android:background="@drawable/btn_junk_outline"
-                                android:paddingLeft="10dp"
-                                android:paddingRight="10dp"
-                                android:layout_marginTop="10dp" />
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:paddingTop="0dp"
+                                android:paddingBottom="0dp"
+                                android:minHeight="0dp"
+                                android:layout_marginTop="6dp" />
                         </LinearLayout>
                     </com.androiddoctor.app.LiquidCardView>
                 </LinearLayout>
