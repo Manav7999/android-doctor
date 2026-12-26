@@ -5,13 +5,16 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:background="@drawable/card_bg"
-    android:padding="12dp">
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="13dp"
+    android:paddingBottom="13dp">
 
     <View
         android:id="@+id/viewSeverity"
-        android:layout_width="6dp"
-        android:layout_height="46dp"
-        android:background="#00BFA5" />
+        android:layout_width="4dp"
+        android:layout_height="40dp"
+        android:background="#4CAF50" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -19,33 +22,37 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:paddingLeft="12dp"
-        android:paddingRight="8dp">
+        android:paddingRight="10dp">
 
         <TextView
             android:id="@+id/tvIssueTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
+            android:textColor="#F2F2F7"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:lineSpacingExtra="1dp" />
 
         <TextView
             android:id="@+id/tvIssueDesc"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#8B949E"
+            android:textColor="#8E8E93"
             android:textSize="12sp"
-            android:layout_marginTop="2dp" />
+            android:lineSpacingExtra="1dp"
+            android:layout_marginTop="3dp" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btnIssueFix"
         android:layout_width="wrap_content"
-        android:layout_height="34dp"
+        android:layout_height="36dp"
+        android:minWidth="74dp"
         android:text="Fix"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="12sp"
+        android:textStyle="bold"
         android:background="@drawable/btn_teal"
         android:paddingLeft="12dp"
         android:paddingRight="12dp" />

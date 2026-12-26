@@ -170,7 +170,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Device info loading..."
-                        android:textColor="#A3A3A3"
+                        android:textColor="#8E8E93"
                         android:textSize="12sp"
                         android:layout_marginTop="2dp" />
 
@@ -205,7 +205,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="RAM FREE"
-                        android:textColor="#A3A3A3"
+                        android:textColor="#8E8E93"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -234,7 +234,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="STORAGE FREE"
-                        android:textColor="#A3A3A3"
+                        android:textColor="#8E8E93"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -262,7 +262,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="BATTERY"
-                        android:textColor="#A3A3A3"
+                        android:textColor="#8E8E93"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -302,7 +302,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="DEEP JUNK SCAN"
-                        android:textColor="#A3A3A3"
+                        android:textColor="#8E8E93"
                         android:textSize="10sp"
                         android:textStyle="bold" />
 
@@ -333,7 +333,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="DIAGNOSTIC RESULTS &amp; FIXES"
-                android:textColor="#A3A3A3"
+                android:textColor="#8E8E93"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:layout_marginTop="12dp"
@@ -411,7 +411,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Tap any app to Clear Cache, Force Stop, or Uninstall."
-                android:textColor="#A3A3A3"
+                android:textColor="#8E8E93"
                 android:textSize="11sp"
                 android:layout_marginBottom="8dp" />
 
@@ -448,7 +448,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Scanning /sdcard/Download for APK files..."
-                android:textColor="#A3A3A3"
+                android:textColor="#8E8E93"
                 android:textSize="12sp"
                 android:layout_marginBottom="8dp" />
 
@@ -476,7 +476,7 @@
                 android:gravity="center"
                 android:padding="24dp"
                 android:text="Download folder mein koi .apk file nahi hai.\n(Clean storage!)"
-                android:textColor="#A3A3A3"
+                android:textColor="#8E8E93"
                 android:textSize="14sp"
                 android:visibility="gone" />
         </LinearLayout>
@@ -514,7 +514,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Check speaker, vibration motor, display pixels &amp; sensors."
-                        android:textColor="#A3A3A3"
+                        android:textColor="#8E8E93"
                         android:textSize="12sp"
                         android:layout_marginTop="2dp"
                         android:layout_marginBottom="12dp" />
@@ -805,7 +805,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Loading hardware report..."
-                        android:textColor="#E0E0E0"
+                        android:textColor="#E5E5EA"
                         android:textSize="12sp"
                         android:lineSpacingExtra="3dp"
                         android:layout_marginTop="8dp" />
