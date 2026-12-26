@@ -414,6 +414,12 @@ public class MainActivity extends Activity {
             }
         });
 
+        findViewById(R.id.btnSecurityScan).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                runSecurityScanDialog();
+            }
+        });
+
         findViewById(R.id.btnNetworkDoctor).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 runNetworkDoctorDialog();
@@ -1282,6 +1288,54 @@ public class MainActivity extends Activity {
             btnTestTorch.setText("Flashlight: OFF");
             Toast.makeText(this, "Flash error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void runSecurityScanDialog() {
+        final AlertDialog loading = new AlertDialog.Builder(this)
+                .setTitle("Virus & Security Scan")
+                .setMessage("Scanning installed apps, permissions, accessibility & files...")
+                .setCancelable(false)
+                .show();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                final SecurityScanner.Report report = SecurityScanner.scan(MainActivity.this);
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try { loading.dismiss(); } catch (Throwable ignored) {}
+                        StringBuilder sb = new StringBuilder();
+                        sb.append("Apps scanned: ").append(report.appsScanned).append("\n");
+                        sb.append("Files scanned: ").append(report.filesScanned).append("\n");
+                        sb.append("High risk: ").append(report.highRiskCount)
+                                .append("  |  Warnings: ").append(report.mediumRiskCount).append("\n");
+
+                        if (report.findings.isEmpty()) {
+                            sb.append("\nNo high-risk malware patterns, disguised APKs, or suspicious files found!");
+                        } else {
+                            sb.append("\nFindings:\n");
+                            int limit = Math.min(8, report.findings.size());
+                            for (int i = 0; i < limit; i++) {
+                                SecurityScanner.Finding f = report.findings.get(i);
+                                sb.append("\n").append(f.title).append("\n").append(f.detail).append("\n");
+                            }
+                            if (report.findings.size() > limit) {
+                                sb.append("\n...and ").append(report.findings.size() - limit).append(" more.");
+                            }
+                        }
+
+                        new AlertDialog.Builder(MainActivity.this)
+                                .setTitle(report.highRiskCount > 0 ? "Threats / Risks Found!" : "Security Scan Complete")
+                                .setMessage(sb.toString())
+                                .setPositiveButton("OK", null)
+                                .setNeutralButton("Manage Apps", new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface dialog, int which) {
+                                        switchTab(TAB_APPS);
+                                    }
+                                })
+                                .show();
+                    }
+                });
+            }
+        }).start();
     }
 
     private void runNetworkDoctorDialog() {
