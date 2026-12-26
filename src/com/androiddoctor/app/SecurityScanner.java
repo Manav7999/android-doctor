@@ -101,19 +101,21 @@ public class SecurityScanner {
             List<String> reasons = new ArrayList<String>();
             boolean high = false;
 
-            if (hasSms && hasSendSms) {
-                reasons.add("Can read & send SMS (OTP/fraud risk)");
+            if (sideloaded && hasSms && hasSendSms) {
+                reasons.add("Sideloaded app can read & send SMS (OTP/fraud risk)");
                 high = true;
             }
-            if (hasMic && hasLoc && (hasSms || hasCallLog)) {
-                reasons.add("Mic + Location + SMS/Calls (spyware pattern)");
+            if (sideloaded && hasMic && hasLoc && (hasSms || hasCallLog)) {
+                reasons.add("Sideloaded: Mic + Location + SMS/Calls (spyware risk)");
                 high = true;
             }
             if (sideloaded && hasOverlay && hasInstall) {
                 reasons.add("Sideloaded + Overlay + Install APKs (dropper risk)");
                 high = true;
             }
-            if (!high && sideloaded && (hasSms || hasCallLog || (hasMic && hasContacts))) {
+            if (!high && !sideloaded && hasSms && hasSendSms && hasMic && hasLoc) {
+                reasons.add("Play Store app with broad permissions (review if unused)");
+            } else if (!high && sideloaded && (hasSms || hasCallLog || (hasMic && hasContacts))) {
                 reasons.add("Sideloaded app requesting sensitive personal data");
             }
 

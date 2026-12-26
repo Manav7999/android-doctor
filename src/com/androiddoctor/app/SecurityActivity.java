@@ -390,68 +390,92 @@ public class SecurityActivity extends Activity {
             float cx = w / 2f;
             float cy = h / 2f;
 
-            int accent;
-            int fill;
+            int topColor;
+            int botColor;
+            int rimColor;
             if (state == STATE_SAFE) {
-                accent = Color.parseColor("#4CAF50");
-                fill = Color.parseColor("#1E3320");
+                topColor = Color.parseColor("#66BB6A");
+                botColor = Color.parseColor("#2E7D32");
+                rimColor = Color.parseColor("#A5D6A7");
             } else if (state == STATE_WARN) {
-                accent = Color.parseColor("#FFA726");
-                fill = Color.parseColor("#352A1A");
+                topColor = Color.parseColor("#FFB74D");
+                botColor = Color.parseColor("#E65100");
+                rimColor = Color.parseColor("#FFE0B2");
             } else if (state == STATE_DANGER) {
-                accent = Color.parseColor("#EF5350");
-                fill = Color.parseColor("#3A1E1E");
+                topColor = Color.parseColor("#EF5350");
+                botColor = Color.parseColor("#B71C1C");
+                rimColor = Color.parseColor("#FFCDD2");
             } else {
-                accent = Color.parseColor("#C25A4E");
-                fill = Color.parseColor("#2E2120");
+                topColor = Color.parseColor("#C25A4E");
+                botColor = Color.parseColor("#7E322A");
+                rimColor = Color.parseColor("#E5A39B");
             }
 
-            // Radar expanding ring while scanning
+            // Show subtle pulse ring ONLY while actively scanning (no static overlapping circle!)
             if (state == STATE_SCANNING) {
-                float r = (w * 0.28f) + pulse * (w * 0.21f);
-                radarPaint.setColor(accent);
-                radarPaint.setAlpha((int) ((1f - pulse) * 180));
+                float r = (w * 0.30f) + pulse * (w * 0.19f);
+                radarPaint.setColor(topColor);
+                radarPaint.setAlpha((int) ((1f - pulse) * 140));
                 canvas.drawCircle(cx, cy, r, radarPaint);
-            } else {
-                radarPaint.setColor(accent);
-                radarPaint.setAlpha(60);
-                canvas.drawCircle(cx, cy, w * 0.44f, radarPaint);
             }
 
-            // Symmetrical Security Shield shape
-            float sw = w * 0.30f;
-            float top = h * 0.17f;
-            float mid = h * 0.50f;
-            float bot = h * 0.84f;
+            // Symmetrical Shield shape
+            float sw = w * 0.34f;
+            float top = h * 0.11f;
+            float shoulder = top + h * 0.11f;
+            float mid = h * 0.49f;
+            float bot = h * 0.89f;
 
             shieldPath.reset();
             shieldPath.moveTo(cx, top);
-            shieldPath.lineTo(cx + sw, top + h * 0.08f);
+            shieldPath.lineTo(cx + sw, shoulder);
             shieldPath.lineTo(cx + sw, mid);
-            shieldPath.quadTo(cx + sw, h * 0.72f, cx, bot);
-            shieldPath.quadTo(cx - sw, h * 0.72f, cx - sw, mid);
-            shieldPath.lineTo(cx - sw, top + h * 0.08f);
+            shieldPath.cubicTo(cx + sw, h * 0.72f, cx + sw * 0.55f, h * 0.83f, cx, bot);
+            shieldPath.cubicTo(cx - sw * 0.55f, h * 0.83f, cx - sw, h * 0.72f, cx - sw, mid);
+            shieldPath.lineTo(cx - sw, shoulder);
             shieldPath.close();
 
-            shieldFill.setColor(fill);
-            shieldStroke.setColor(accent);
+            // Rich diagonal gradient fill inside the shield
+            android.graphics.LinearGradient grad = new android.graphics.LinearGradient(
+                    cx - sw, top, cx + sw, bot, topColor, botColor, android.graphics.Shader.TileMode.CLAMP);
+            shieldFill.setShader(grad);
             canvas.drawPath(shieldPath, shieldFill);
+            shieldFill.setShader(null);
+
+            // Subtle right-half two-tone sheen for pro depth
+            canvas.save();
+            canvas.clipPath(shieldPath);
+            shieldFill.setColor(Color.argb(34, 0, 0, 0));
+            canvas.drawRect(cx, top, cx + sw + 10f, bot + 10f, shieldFill);
+            canvas.restore();
+
+            // Crisp thin rim stroke
+            shieldStroke.setColor(rimColor);
+            shieldStroke.setAlpha(150);
+            shieldStroke.setStrokeWidth(getResources().getDisplayMetrics().density * 2f);
             canvas.drawPath(shieldPath, shieldStroke);
 
-            // Center symbol
-            iconPaint.setColor(accent);
+            // Crisp white center icon
+            float d = getResources().getDisplayMetrics().density;
+            iconPaint.setColor(Color.WHITE);
+            iconPaint.setStyle(Paint.Style.STROKE);
+            iconPaint.setStrokeWidth(6.5f * d);
+            iconPaint.setStrokeCap(Paint.Cap.ROUND);
+            iconPaint.setStrokeJoin(Paint.Join.ROUND);
+
             if (state == STATE_SAFE) {
-                // Crisp Checkmark
-                canvas.drawLine(cx - w * 0.10f, cy + h * 0.01f, cx - w * 0.02f, cy + h * 0.09f, iconPaint);
-                canvas.drawLine(cx - w * 0.02f, cy + h * 0.09f, cx + w * 0.12f, cy - h * 0.07f, iconPaint);
+                canvas.drawLine(cx - w * 0.13f, cy + h * 0.01f, cx - w * 0.03f, cy + h * 0.11f, iconPaint);
+                canvas.drawLine(cx - w * 0.03f, cy + h * 0.11f, cx + w * 0.14f, cy - h * 0.08f, iconPaint);
             } else if (state == STATE_WARN || state == STATE_DANGER) {
-                // Exclamation mark
-                canvas.drawLine(cx, cy - h * 0.11f, cx, cy + h * 0.05f, iconPaint);
-                canvas.drawPoint(cx, cy + h * 0.13f, iconPaint);
+                canvas.drawLine(cx, cy - h * 0.14f, cx, cy + h * 0.05f, iconPaint);
+                Paint dotP = new Paint(Paint.ANTI_ALIAS_FLAG);
+                dotP.setColor(Color.WHITE);
+                dotP.setStyle(Paint.Style.FILL);
+                canvas.drawCircle(cx, cy + h * 0.16f, 4.2f * d, dotP);
             } else {
-                // Horizontal scan line inside shield
-                float sy = top + h * 0.15f + (pulse * h * 0.38f);
-                canvas.drawLine(cx - sw * 0.65f, sy, cx + sw * 0.65f, sy, iconPaint);
+                float sy = top + h * 0.18f + (pulse * h * 0.42f);
+                iconPaint.setStrokeWidth(4f * d);
+                canvas.drawLine(cx - sw * 0.58f, sy, cx + sw * 0.58f, sy, iconPaint);
             }
         }
     }
