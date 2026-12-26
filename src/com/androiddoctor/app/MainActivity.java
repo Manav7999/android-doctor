@@ -119,6 +119,7 @@ public class MainActivity extends Activity {
     private Button btnFilterUser, btnFilterBloat, btnFilterSystem;
     private TextView tvAppsSummary;
     private ListView listApps;
+    private SkeletonView skeletonApps;
     private final List<AppEntry> allApps = new ArrayList<AppEntry>();
     private final List<AppEntry> filteredApps = new ArrayList<AppEntry>();
     private AppAdapter appAdapter;
@@ -126,6 +127,7 @@ public class MainActivity extends Activity {
     // APKs UI
     private TextView tvApkSummary, tvApkEmpty;
     private ListView listApks;
+    private SkeletonView skeletonApks;
     private final List<ApkEntry> apkList = new ArrayList<ApkEntry>();
     private ApkAdapter apkAdapter;
 
@@ -210,10 +212,14 @@ public class MainActivity extends Activity {
         btnFilterSystem = (Button) findViewById(R.id.btnFilterSystem);
         tvAppsSummary = (TextView) findViewById(R.id.tvAppsSummary);
         listApps = (ListView) findViewById(R.id.listApps);
+        skeletonApps = (SkeletonView) findViewById(R.id.skeletonApps);
+        if (skeletonApps != null) skeletonApps.setRowCount(6);
 
         tvApkSummary = (TextView) findViewById(R.id.tvApkSummary);
         tvApkEmpty = (TextView) findViewById(R.id.tvApkEmpty);
         listApks = (ListView) findViewById(R.id.listApks);
+        skeletonApks = (SkeletonView) findViewById(R.id.skeletonApks);
+        if (skeletonApks != null) skeletonApks.setRowCount(4);
 
         tvSensorsInfo = (TextView) findViewById(R.id.tvSensorsInfo);
         btnCleanSpeaker = (Button) findViewById(R.id.btnCleanSpeaker);
@@ -919,6 +925,10 @@ public class MainActivity extends Activity {
 
     private void loadAppsAsync() {
         tvAppsSummary.setText("Scanning installed apps...");
+        if (skeletonApps != null) {
+            skeletonApps.setVisibility(View.VISIBLE);
+            listApps.setVisibility(View.GONE);
+        }
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -958,6 +968,10 @@ public class MainActivity extends Activity {
                         allApps.clear();
                         allApps.addAll(result);
                         applyAppFilter();
+                        if (skeletonApps != null) skeletonApps.setVisibility(View.GONE);
+                        listApps.setAlpha(0f);
+                        listApps.setVisibility(View.VISIBLE);
+                        listApps.animate().alpha(1f).setDuration(220).start();
                     }
                 });
             }
@@ -997,6 +1011,11 @@ public class MainActivity extends Activity {
 
     private void scanApks() {
         tvApkSummary.setText("Scanning APK files...");
+        if (skeletonApks != null) {
+            skeletonApks.setVisibility(View.VISIBLE);
+            listApks.setVisibility(View.GONE);
+            tvApkEmpty.setVisibility(View.GONE);
+        }
         new Thread(new Runnable() {
             @Override public void run() {
                 final List<ApkEntry> scanned = collectApkEntries();
@@ -1035,6 +1054,7 @@ public class MainActivity extends Activity {
     }
 
     private void updateApkListUi(List<ApkEntry> scanned, int bugs) {
+        if (skeletonApks != null) skeletonApks.setVisibility(View.GONE);
         apkList.clear();
         apkList.addAll(scanned);
         apkAdapter.notifyDataSetChanged();
@@ -1043,7 +1063,9 @@ public class MainActivity extends Activity {
             tvApkEmpty.setVisibility(View.VISIBLE);
             tvApkSummary.setText("0 APK files found.");
         } else {
+            listApks.setAlpha(0f);
             listApks.setVisibility(View.VISIBLE);
+            listApks.animate().alpha(1f).setDuration(220).start();
             tvApkEmpty.setVisibility(View.GONE);
             tvApkSummary.setText(apkList.size() + " APK(s) found  |  " + bugs + " with LayerDrawable bug");
         }
