@@ -85,52 +85,35 @@
             android:paddingRight="12dp"
             android:paddingTop="12dp">
 
-            <!-- Cybera-Style Ember Gradient Hero Banner -->
+            <!-- Sleek Centered Pill Security Scan Button (Reference Design) -->
             <LinearLayout
                 android:id="@+id/btnHeroSecurity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_gravity="center_horizontal"
                 android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@drawable/bg_ember_cta"
-                android:paddingLeft="18dp"
-                android:paddingRight="14dp"
-                android:paddingTop="14dp"
-                android:paddingBottom="14dp"
-                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:background="@drawable/btn_smart_scan"
+                android:paddingLeft="22dp"
+                android:paddingRight="24dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
                 android:clickable="true">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingRight="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Start Your Security Scan"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Check apps &amp; files before threats appear."
-                        android:textColor="#FFE7DB"
-                        android:textSize="11.5sp"
-                        android:layout_marginTop="2dp" />
-                </LinearLayout>
-
                 <ImageView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:padding="9dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_scan_frame"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/ic_arrow_ne"
-                    android:background="@drawable/circle_icon_bg" />
+                    android:layout_marginRight="9dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Start Security Scan"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Score Card -->
@@ -843,67 +826,142 @@
         </ScrollView>
     </FrameLayout>
 
-    <!-- Floating Pill Bottom Navigation (Cybera Style) -->
+    <!-- Bottom Nav Top Hairline -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#222222" />
+
+    <!-- Edge-to-Edge Icon Bottom Navigation Bar (Reference Design) -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="64dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="@drawable/nav_pill_bg"
-        android:layout_marginLeft="14dp"
-        android:layout_marginRight="14dp"
-        android:layout_marginBottom="12dp"
-        android:layout_marginTop="6dp"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:background="#111111"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
 
-        <Button
+        <LinearLayout
             android:id="@+id/navScan"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Scan"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:background="@drawable/btn_orb_orange"
-            android:layout_marginRight="4dp" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true">
 
-        <Button
+            <ImageView
+                android:id="@+id/navScanIcon"
+                android:layout_width="54dp"
+                android:layout_height="30dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_nav_scan"
+                android:background="@drawable/nav_icon_pill" />
+
+            <TextView
+                android:id="@+id/navScanText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scan"
+                android:textColor="#FF6B1A"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navApps"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Apps"
-            android:textAllCaps="false"
-            android:textColor="#8E8E93"
-            android:textSize="12sp"
-            android:background="@android:color/transparent" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true">
 
-        <Button
+            <ImageView
+                android:id="@+id/navAppsIcon"
+                android:layout_width="54dp"
+                android:layout_height="30dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_nav_apps"
+                android:background="@android:color/transparent" />
+
+            <TextView
+                android:id="@+id/navAppsText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Apps"
+                android:textColor="#8E8E93"
+                android:textSize="11sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navApks"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="APKs"
-            android:textAllCaps="false"
-            android:textColor="#8E8E93"
-            android:textSize="12sp"
-            android:background="@android:color/transparent" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true">
 
-        <Button
+            <ImageView
+                android:id="@+id/navApksIcon"
+                android:layout_width="54dp"
+                android:layout_height="30dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_nav_apks"
+                android:background="@android:color/transparent" />
+
+            <TextView
+                android:id="@+id/navApksText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="APKs"
+                android:textColor="#8E8E93"
+                android:textSize="11sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navTests"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:text="Tests"
-            android:textAllCaps="false"
-            android:textColor="#8E8E93"
-            android:textSize="12sp"
-            android:background="@android:color/transparent" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true">
+
+            <ImageView
+                android:id="@+id/navTestsIcon"
+                android:layout_width="54dp"
+                android:layout_height="30dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:src="@drawable/ic_nav_tests"
+                android:background="@android:color/transparent" />
+
+            <TextView
+                android:id="@+id/navTestsText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tests"
+                android:textColor="#8E8E93"
+                android:textSize="11sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

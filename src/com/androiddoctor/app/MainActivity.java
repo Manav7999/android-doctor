@@ -100,7 +100,9 @@ public class MainActivity extends Activity {
     private int currentAppFilter = FILTER_USER;
 
     private View tabScan, tabApps, tabApks, tabTests;
-    private Button navScan, navApps, navApks, navTests;
+    private View navScan, navApps, navApks, navTests;
+    private ImageView navScanIcon, navAppsIcon, navApksIcon, navTestsIcon;
+    private TextView navScanText, navAppsText, navApksText, navTestsText;
     private Button btnHeaderAction;
     private TextView tvHeaderSub;
 
@@ -188,10 +190,20 @@ public class MainActivity extends Activity {
         tabApks = findViewById(R.id.tabApks);
         tabTests = findViewById(R.id.tabTests);
 
-        navScan = (Button) findViewById(R.id.navScan);
-        navApps = (Button) findViewById(R.id.navApps);
-        navApks = (Button) findViewById(R.id.navApks);
-        navTests = (Button) findViewById(R.id.navTests);
+        navScan = findViewById(R.id.navScan);
+        navApps = findViewById(R.id.navApps);
+        navApks = findViewById(R.id.navApks);
+        navTests = findViewById(R.id.navTests);
+
+        navScanIcon = (ImageView) findViewById(R.id.navScanIcon);
+        navAppsIcon = (ImageView) findViewById(R.id.navAppsIcon);
+        navApksIcon = (ImageView) findViewById(R.id.navApksIcon);
+        navTestsIcon = (ImageView) findViewById(R.id.navTestsIcon);
+
+        navScanText = (TextView) findViewById(R.id.navScanText);
+        navAppsText = (TextView) findViewById(R.id.navAppsText);
+        navApksText = (TextView) findViewById(R.id.navApksText);
+        navTestsText = (TextView) findViewById(R.id.navTestsText);
 
         btnHeaderAction = (Button) findViewById(R.id.btnHeaderAction);
         tvHeaderSub = (TextView) findViewById(R.id.tvHeaderSub);
@@ -482,17 +494,23 @@ public class MainActivity extends Activity {
         tabApks.setVisibility(tab == TAB_APKS ? View.VISIBLE : View.GONE);
         tabTests.setVisibility(tab == TAB_TESTS ? View.VISIBLE : View.GONE);
 
-        int activeText = Color.parseColor("#FFFFFF");
-        int inactiveText = Color.parseColor("#8E8E93");
-        navScan.setTextColor(tab == TAB_SCAN ? activeText : inactiveText);
-        navApps.setTextColor(tab == TAB_APPS ? activeText : inactiveText);
-        navApks.setTextColor(tab == TAB_APKS ? activeText : inactiveText);
-        navTests.setTextColor(tab == TAB_TESTS ? activeText : inactiveText);
+        int activeColor = Color.parseColor("#FF6B1A");
+        int inactiveColor = Color.parseColor("#8E8E93");
 
-        navScan.setBackgroundResource(tab == TAB_SCAN ? R.drawable.btn_orb_orange : android.R.color.transparent);
-        navApps.setBackgroundResource(tab == TAB_APPS ? R.drawable.btn_orb_orange : android.R.color.transparent);
-        navApks.setBackgroundResource(tab == TAB_APKS ? R.drawable.btn_orb_orange : android.R.color.transparent);
-        navTests.setBackgroundResource(tab == TAB_TESTS ? R.drawable.btn_orb_orange : android.R.color.transparent);
+        navScanText.setTextColor(tab == TAB_SCAN ? activeColor : inactiveColor);
+        navAppsText.setTextColor(tab == TAB_APPS ? activeColor : inactiveColor);
+        navApksText.setTextColor(tab == TAB_APKS ? activeColor : inactiveColor);
+        navTestsText.setTextColor(tab == TAB_TESTS ? activeColor : inactiveColor);
+
+        navScanIcon.setColorFilter(tab == TAB_SCAN ? activeColor : inactiveColor);
+        navAppsIcon.setColorFilter(tab == TAB_APPS ? activeColor : inactiveColor);
+        navApksIcon.setColorFilter(tab == TAB_APKS ? activeColor : inactiveColor);
+        navTestsIcon.setColorFilter(tab == TAB_TESTS ? activeColor : inactiveColor);
+
+        navScanIcon.setBackgroundResource(tab == TAB_SCAN ? R.drawable.nav_icon_pill : android.R.color.transparent);
+        navAppsIcon.setBackgroundResource(tab == TAB_APPS ? R.drawable.nav_icon_pill : android.R.color.transparent);
+        navApksIcon.setBackgroundResource(tab == TAB_APKS ? R.drawable.nav_icon_pill : android.R.color.transparent);
+        navTestsIcon.setBackgroundResource(tab == TAB_TESTS ? R.drawable.nav_icon_pill : android.R.color.transparent);
 
         if (tab == TAB_SCAN) {
             btnHeaderAction.setText("Scan");
@@ -1589,18 +1607,18 @@ public class MainActivity extends Activity {
             btnAppLang.setText("Language: " + appLangNames[appLangIdx] + " (Tap to Change)");
         }
         if (appLangIdx == 2) {
-            navScan.setText("स्कैन");
-            navApps.setText("ऐप्स");
-            navApks.setText("APK");
-            navTests.setText("टेस्ट");
+            navScanText.setText("स्कैन");
+            navAppsText.setText("ऐप्स");
+            navApksText.setText("APK");
+            navTestsText.setText("टेस्ट");
             btnCleanJunk.setText("जंक साफ़");
             btnCopyReport.setText("कॉपी");
             btnShareReport.setText("शेयर");
         } else {
-            navScan.setText("Scan");
-            navApps.setText("Apps");
-            navApks.setText("APKs");
-            navTests.setText("Tests");
+            navScanText.setText("Scan");
+            navAppsText.setText("Apps");
+            navApksText.setText("APKs");
+            navTestsText.setText("Tests");
             btnCleanJunk.setText("Clean Junk");
             btnCopyReport.setText("Copy Report");
             btnShareReport.setText("Share Report");
