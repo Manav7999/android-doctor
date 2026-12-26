@@ -4,8 +4,10 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.View;
@@ -15,12 +17,16 @@ public class ScoreRingView extends View {
 
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint scorePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint statusPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint subPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF oval = new RectF();
 
     private float animatedScore = 0f;
     private int targetScore = 0;
-    private int arcColor = Color.parseColor("#4CAF50");
+    private int arcColor = Color.parseColor("#FF7A18");
+    private String statusText = "Good Health";
+    private String subText = "Your device is running smoothly";
     private ValueAnimator animator;
 
     public ScoreRingView(Context context) {
@@ -36,29 +42,47 @@ public class ScoreRingView extends View {
     private void init(Context context) {
         float d = context.getResources().getDisplayMetrics().density;
         trackPaint.setStyle(Paint.Style.STROKE);
-        trackPaint.setStrokeWidth(6f * d);
-        trackPaint.setColor(Color.parseColor("#3B3B3B"));
+        trackPaint.setStrokeWidth(9f * d);
+        trackPaint.setColor(Color.parseColor("#242424"));
 
         arcPaint.setStyle(Paint.Style.STROKE);
-        arcPaint.setStrokeWidth(6f * d);
+        arcPaint.setStrokeWidth(9f * d);
         arcPaint.setStrokeCap(Paint.Cap.ROUND);
         arcPaint.setColor(arcColor);
 
-        textPaint.setColor(Color.parseColor("#F0F0F0"));
-        textPaint.setTextSize(23f * d);
-        textPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-        textPaint.setTextAlign(Paint.Align.CENTER);
+        scorePaint.setColor(Color.parseColor("#FFFFFF"));
+        scorePaint.setTextSize(48f * d);
+        scorePaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        scorePaint.setTextAlign(Paint.Align.CENTER);
+
+        statusPaint.setColor(arcColor);
+        statusPaint.setTextSize(15f * d);
+        statusPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        statusPaint.setTextAlign(Paint.Align.CENTER);
+
+        subPaint.setColor(Color.parseColor("#9A9AA0"));
+        subPaint.setTextSize(11.5f * d);
+        subPaint.setTextAlign(Paint.Align.CENTER);
     }
 
     public void setScore(int score, int color) {
         this.targetScore = Math.max(0, Math.min(100, score));
         this.arcColor = color;
-        arcPaint.setColor(color);
-        textPaint.setColor(color);
+        statusPaint.setColor(color);
+        if (score >= 80) {
+            statusText = "Good Health";
+            subText = "Your device is running smoothly";
+        } else if (score >= 55) {
+            statusText = "Needs Attention";
+            subText = "Review suggested fixes below";
+        } else {
+            statusText = "Action Needed";
+            subText = "Optimize your phone now";
+        }
 
         if (animator != null) animator.cancel();
         animator = ValueAnimator.ofFloat(0f, targetScore);
-        animator.setDuration(650);
+        animator.setDuration(750);
         animator.setInterpolator(new DecelerateInterpolator());
         animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
@@ -73,21 +97,32 @@ public class ScoreRingView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+        float w = getWidth();
+        float h = getHeight();
         float d = getResources().getDisplayMetrics().density;
-        float pad = 5f * d;
-        oval.set(pad, pad, getWidth() - pad, getHeight() - pad);
+        float size = Math.min(w, h) - 20f * d;
+        float left = (w - size) / 2f;
+        float top = (h - size) / 2f;
+        oval.set(left, top, left + size, top + size);
 
         // Background track ring
         canvas.drawOval(oval, trackPaint);
 
-        // Proportional colored progress arc starting at top (-90 deg)
+        // Gradient sweep arc
+        int endCol = arcColor;
+        int startCol = (arcColor == Color.parseColor("#4CAF50"))
+                ? Color.parseColor("#FF8A00")
+                : Color.parseColor("#E8431B");
+        arcPaint.setShader(new LinearGradient(left, top, left + size, top + size, startCol, endCol, Shader.TileMode.CLAMP));
         float sweep = (animatedScore / 100f) * 360f;
         canvas.drawArc(oval, -90f, sweep, false, arcPaint);
+        arcPaint.setShader(null);
 
-        // Centered numeric score
-        String label = String.valueOf(Math.round(animatedScore));
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
-        float textY = (getHeight() / 2f) - ((fm.ascent + fm.descent) / 2f);
-        canvas.drawText(label, getWidth() / 2f, textY, textPaint);
+        // Center Score + Status + Subtext inside the ring
+        float cx = w / 2f;
+        float cy = h / 2f;
+        canvas.drawText(String.valueOf(Math.round(animatedScore)), cx, cy + 4f * d, scorePaint);
+        canvas.drawText(statusText, cx, cy + 28f * d, statusPaint);
+        canvas.drawText(subText, cx, cy + 46f * d, subPaint);
     }
 }
