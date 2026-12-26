@@ -65,6 +65,16 @@ public class ScoreRingView extends View {
         subPaint.setTextAlign(Paint.Align.CENTER);
     }
 
+    private boolean lightMode = false;
+
+    public void setLightMode(boolean light) {
+        this.lightMode = light;
+        trackPaint.setColor(Color.parseColor(light ? "#E2E2E8" : "#242424"));
+        scorePaint.setColor(Color.parseColor(light ? "#111111" : "#FFFFFF"));
+        subPaint.setColor(Color.parseColor(light ? "#66666E" : "#9A9AA0"));
+        invalidate();
+    }
+
     public void setScore(int score, int color) {
         this.targetScore = Math.max(0, Math.min(100, score));
         this.arcColor = color;

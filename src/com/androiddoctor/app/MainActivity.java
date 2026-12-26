@@ -98,6 +98,7 @@ public class MainActivity extends Activity {
 
     private int currentTab = TAB_SCAN;
     private int currentAppFilter = FILTER_USER;
+    private boolean isLightTheme = false;
 
     private View tabScan, tabApps, tabApks, tabTests;
     private View navScan, navApps, navApks, navTests;
@@ -152,9 +153,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        isLightTheme = getSharedPreferences("ad_prefs", MODE_PRIVATE).getBoolean("light_theme", false);
         setContentView(R.layout.activity_main);
 
         bindViews();
+        if (isLightTheme) {
+            applyLightThemeRecursive(findViewById(android.R.id.content));
+        }
         setupListeners();
 
         issueAdapter = new IssueAdapter();
@@ -201,12 +206,116 @@ public class MainActivity extends Activity {
                 appLangIdx = savedLang;
                 applyAppLangLabels();
             }
-            boolean isLight = prefs.getBoolean("light_theme", false);
-            View root = findViewById(android.R.id.content);
-            if (root != null) {
-                root.setBackgroundColor(isLight ? Color.parseColor("#F5F5F7") : Color.parseColor("#0D0D0D"));
+            boolean nowLight = prefs.getBoolean("light_theme", false);
+            if (nowLight != isLightTheme) {
+                recreate();
             }
         } catch (Throwable ignored) {}
+    }
+
+    private void applyLightThemeRecursive(View v) {
+        if (v == null) return;
+        if (Build.VERSION.SDK_INT >= 21) {
+            try {
+                getWindow().setStatusBarColor(Color.parseColor("#FFFFFF"));
+                getWindow().setNavigationBarColor(Color.parseColor("#FFFFFF"));
+            } catch (Throwable ignored) {}
+        }
+        if (v instanceof ScoreRingView) {
+            ((ScoreRingView) v).setLightMode(true);
+            return;
+        }
+        if (v instanceof LiquidCardView) {
+            ((LiquidCardView) v).setLightMode(true);
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                applyLightThemeOnLiquidChild(vg.getChildAt(i));
+            }
+            return;
+        }
+
+        Drawable bg = v.getBackground();
+        if (bg instanceof android.graphics.drawable.ColorDrawable) {
+            int c = ((android.graphics.drawable.ColorDrawable) bg).getColor();
+            if (c == Color.parseColor("#0D0D0D")) v.setBackgroundColor(Color.parseColor("#F4F4F6"));
+            else if (c == Color.parseColor("#111111")) v.setBackgroundColor(Color.parseColor("#FFFFFF"));
+            else if (c == Color.parseColor("#1A1A1A") || c == Color.parseColor("#222222")) {
+                v.setBackgroundColor(Color.parseColor("#E2E2E8"));
+            }
+        }
+        int id = v.getId();
+        if (id == R.id.btnHeaderMenu && v instanceof ImageView) {
+            ((ImageView) v).setColorFilter(Color.parseColor("#111111"));
+        } else if (id == R.id.btnHeaderAction || id == R.id.btnOpenDev || id == R.id.btnOpenStorage
+                || id == R.id.btnOpenSecurity || id == R.id.btnOpenDate || id == R.id.btnTestScreen
+                || id == R.id.btnTestTouch || id == R.id.btnTestTorch || id == R.id.btnPrivacyAudit
+                || id == R.id.btnPowerMode || id == R.id.btnAppLang || id == R.id.btnShareReport
+                || id == R.id.btnCloseDiagnostics) {
+            v.setBackgroundResource(R.drawable.btn_dark_light);
+            if (v instanceof TextView) ((TextView) v).setTextColor(Color.parseColor("#111111"));
+        }
+
+        if (v instanceof TextView) {
+            TextView tv = (TextView) v;
+            int tc = tv.getCurrentTextColor();
+            boolean insideEmber = (id == R.id.btnHeroSecurity || id == R.id.btnCleanSpeaker
+                    || id == R.id.btnSecurityScan || id == R.id.btnNetworkDoctor
+                    || id == R.id.btnLargeFiles || id == R.id.btnCopyReport
+                    || id == R.id.btnTestVibrate || id == R.id.btnTestSpeaker
+                    || id == R.id.btnFilterUser || id == R.id.btnFilterBloat || id == R.id.btnFilterSystem);
+            if (!insideEmber) {
+                if (tc == Color.WHITE || tc == Color.parseColor("#FFFFFF") || tc == Color.parseColor("#F2F2F7") || tc == Color.parseColor("#E5E5EA")) {
+                    if (id != R.id.btnOpenDiagnostics) {
+                        tv.setTextColor(Color.parseColor("#111111"));
+                    }
+                } else if (tc == Color.parseColor("#8E8E93")) {
+                    tv.setTextColor(Color.parseColor("#66666E"));
+                }
+            }
+        }
+
+        if (v instanceof ViewGroup && id != R.id.btnHeroSecurity && id != R.id.btnOpenDiagnostics) {
+            ViewGroup vg = (ViewGroup) v;
+            if (v.getBackground() != null && !(v.getBackground() instanceof android.graphics.drawable.ColorDrawable)) {
+                if (id == View.NO_ID) {
+                    if (v.getPaddingLeft() > 0) {
+                        v.setBackgroundResource(R.drawable.card_bg_light);
+                    }
+                }
+            }
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                applyLightThemeRecursive(vg.getChildAt(i));
+            }
+        }
+        if (id == R.id.btnOpenDiagnostics) {
+            v.setBackgroundResource(R.drawable.btn_diag_pill);
+            if (v instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) v;
+                for (int i = 0; i < vg.getChildCount(); i++) {
+                    View ch = vg.getChildAt(i);
+                    if (ch instanceof TextView) ((TextView) ch).setTextColor(Color.parseColor("#FFFFFF"));
+                }
+            }
+        }
+    }
+
+    private void applyLightThemeOnLiquidChild(View v) {
+        if (v == null) return;
+        if (v instanceof TextView && !(v instanceof Button)) {
+            TextView tv = (TextView) v;
+            int tc = tv.getCurrentTextColor();
+            if (tc == Color.parseColor("#FFD5C2")) {
+                tv.setTextColor(Color.parseColor("#E8431B"));
+            } else if (tc == Color.WHITE || tc == Color.parseColor("#FFFFFF")) {
+                tv.setTextColor(Color.parseColor("#111111"));
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                applyLightThemeOnLiquidChild(vg.getChildAt(i));
+            }
+        }
     }
 
     @Override
@@ -616,10 +725,10 @@ public class MainActivity extends Activity {
         navApksIcon.setColorFilter(tab == TAB_APKS ? activeColor : inactiveColor);
         navTestsIcon.setColorFilter(tab == TAB_TESTS ? activeColor : inactiveColor);
 
-        navScanIcon.setBackgroundResource(tab == TAB_SCAN ? R.drawable.nav_icon_pill : android.R.color.transparent);
-        navAppsIcon.setBackgroundResource(tab == TAB_APPS ? R.drawable.nav_icon_pill : android.R.color.transparent);
-        navApksIcon.setBackgroundResource(tab == TAB_APKS ? R.drawable.nav_icon_pill : android.R.color.transparent);
-        navTestsIcon.setBackgroundResource(tab == TAB_TESTS ? R.drawable.nav_icon_pill : android.R.color.transparent);
+        navScanIcon.setBackgroundResource(tab == TAB_SCAN ? (isLightTheme ? R.drawable.nav_icon_pill_light : R.drawable.nav_icon_pill) : android.R.color.transparent);
+        navAppsIcon.setBackgroundResource(tab == TAB_APPS ? (isLightTheme ? R.drawable.nav_icon_pill_light : R.drawable.nav_icon_pill) : android.R.color.transparent);
+        navApksIcon.setBackgroundResource(tab == TAB_APKS ? (isLightTheme ? R.drawable.nav_icon_pill_light : R.drawable.nav_icon_pill) : android.R.color.transparent);
+        navTestsIcon.setBackgroundResource(tab == TAB_TESTS ? (isLightTheme ? R.drawable.nav_icon_pill_light : R.drawable.nav_icon_pill) : android.R.color.transparent);
 
         if (tab == TAB_SCAN) {
             btnHeaderAction.setVisibility(View.GONE);
@@ -1812,6 +1921,11 @@ public class MainActivity extends Activity {
                 h = (IssueVH) convertView.getTag();
             }
             final DiagnosticIssue d = issues.get(position);
+            if (isLightTheme) {
+                convertView.setBackgroundResource(R.drawable.card_bg_light);
+                h.title.setTextColor(Color.parseColor("#111111"));
+                h.desc.setTextColor(Color.parseColor("#66666E"));
+            }
             h.title.setText(d.title);
             h.desc.setText(d.description);
             h.btn.setText(d.actionLabel);
@@ -1862,6 +1976,13 @@ public class MainActivity extends Activity {
                 h = (AppVH) convertView.getTag();
             }
             final AppEntry a = filteredApps.get(position);
+            if (isLightTheme) {
+                convertView.setBackgroundResource(R.drawable.card_bg_light);
+                h.lbl.setTextColor(Color.parseColor("#111111"));
+                h.pkg.setTextColor(Color.parseColor("#66666E"));
+                h.btn.setBackgroundResource(R.drawable.btn_dark_light);
+                h.btn.setTextColor(Color.parseColor("#111111"));
+            }
             if (a.icon != null) h.icon.setImageDrawable(a.icon);
             else h.icon.setImageResource(R.drawable.ic_launcher);
             h.lbl.setText(a.label);
@@ -1913,6 +2034,11 @@ public class MainActivity extends Activity {
                 h = (ApkVH) convertView.getTag();
             }
             final ApkEntry e = apkList.get(position);
+            if (isLightTheme) {
+                convertView.setBackgroundResource(R.drawable.card_bg_light);
+                h.name.setTextColor(Color.parseColor("#111111"));
+                h.meta.setTextColor(Color.parseColor("#66666E"));
+            }
             if (e.icon != null) h.icon.setImageDrawable(e.icon);
             else h.icon.setImageResource(R.drawable.ic_launcher);
             h.name.setText(e.appName);

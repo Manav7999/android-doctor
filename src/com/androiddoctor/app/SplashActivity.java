@@ -27,19 +27,23 @@ public class SplashActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        boolean isLight = getSharedPreferences("ad_prefs", MODE_PRIVATE).getBoolean("light_theme", false);
+        int bgCol = Color.parseColor(isLight ? "#F4F4F6" : "#0D0D0D");
+        int textCol = Color.parseColor(isLight ? "#111111" : "#EAEAEA");
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
-        root.setBackgroundColor(Color.parseColor("#0D0D0D"));
+        root.setBackgroundColor(bgCol);
 
-        final HeartbeatView pulseView = new HeartbeatView(this);
+        final HeartbeatView pulseView = new HeartbeatView(this, bgCol);
         float d = getResources().getDisplayMetrics().density;
         LinearLayout.LayoutParams pvParams = new LinearLayout.LayoutParams((int) (180 * d), (int) (88 * d));
         root.addView(pulseView, pvParams);
 
         TextView label = new TextView(this);
         label.setText("Android Doctor");
-        label.setTextColor(Color.parseColor("#EAEAEA"));
+        label.setTextColor(textCol);
         label.setTextSize(17f);
         label.setGravity(Gravity.CENTER);
         label.setPadding(0, (int) (14 * d), 0, 0);
@@ -98,15 +102,18 @@ public class SplashActivity extends Activity {
         private final Path path = new Path();
         private float progress = 0f;
 
-        HeartbeatView(Context ctx) {
+        private final int bgColor;
+
+        HeartbeatView(Context ctx, int bgColor) {
             super(ctx);
+            this.bgColor = bgColor;
             float d = ctx.getResources().getDisplayMetrics().density;
             linePaint.setColor(Color.parseColor("#FF6B1A"));
             linePaint.setStyle(Paint.Style.STROKE);
             linePaint.setStrokeWidth(3.2f * d);
             linePaint.setStrokeJoin(Paint.Join.ROUND);
             linePaint.setStrokeCap(Paint.Cap.ROUND);
-            maskPaint.setColor(Color.parseColor("#0D0D0D"));
+            maskPaint.setColor(bgColor);
             maskPaint.setStyle(Paint.Style.FILL);
         }
 
@@ -129,7 +136,7 @@ public class SplashActivity extends Activity {
 
         @Override
         protected void onDraw(Canvas canvas) {
-            canvas.drawColor(Color.parseColor("#0D0D0D"));
+            canvas.drawColor(bgColor);
             canvas.drawPath(path, linePaint);
 
             float w = getWidth();
