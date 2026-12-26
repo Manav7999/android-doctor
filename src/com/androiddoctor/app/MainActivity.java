@@ -191,6 +191,24 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        try {
+            android.content.SharedPreferences prefs = getSharedPreferences("ad_prefs", MODE_PRIVATE);
+            int savedLang = prefs.getInt("lang_idx", 0);
+            if (savedLang != appLangIdx && savedLang >= 0 && savedLang < appLangNames.length) {
+                appLangIdx = savedLang;
+                applyAppLangLabels();
+            }
+            boolean isLight = prefs.getBoolean("light_theme", false);
+            View root = findViewById(android.R.id.content);
+            if (root != null) {
+                root.setBackgroundColor(isLight ? Color.parseColor("#F5F5F7") : Color.parseColor("#0D0D0D"));
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    @Override
     protected void onDestroy() {
         speakerCleaner.stop();
         toggleTorchOffQuietly();
@@ -421,6 +439,15 @@ public class MainActivity extends Activity {
         if (handleDiag != null) {
             handleDiag.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { closeDiagnosticsSheet(); }
+            });
+        }
+
+        View headerMenu = findViewById(R.id.btnHeaderMenu);
+        if (headerMenu != null) {
+            headerMenu.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                }
             });
         }
 
