@@ -158,7 +158,17 @@ public class MainActivity extends Activity {
 
         issueAdapter = new IssueAdapter();
         listIssues.setAdapter(issueAdapter);
-        if (listIssuesPreview != null) listIssuesPreview.setAdapter(issueAdapter);
+        if (listIssuesPreview != null) {
+            listIssuesPreview.setAdapter(issueAdapter);
+            listIssuesPreview.setOnScrollListener(new android.widget.AbsListView.OnScrollListener() {
+                @Override public void onScrollStateChanged(android.widget.AbsListView view, int scrollState) {}
+                @Override public void onScroll(android.widget.AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
+                    if (firstVisibleItem >= 1 && diagnosticsSheet != null && diagnosticsSheet.getVisibility() != View.VISIBLE) {
+                        openDiagnosticsSheet();
+                    }
+                }
+            });
+        }
 
         appAdapter = new AppAdapter();
         listApps.setAdapter(appAdapter);
@@ -534,6 +544,9 @@ public class MainActivity extends Activity {
                     @Override public void run() {
                         diagnosticsSheet.setVisibility(View.GONE);
                         diagnosticsSheet.setTranslationY(0f);
+                        if (listIssuesPreview != null) {
+                            listIssuesPreview.setSelection(0);
+                        }
                     }
                 })
                 .start();
