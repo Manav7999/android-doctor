@@ -1677,16 +1677,19 @@ public class MainActivity extends Activity {
             h.desc.setText(d.description);
             h.btn.setText(d.actionLabel);
 
+            GradientDrawable dot = new GradientDrawable();
+            dot.setShape(GradientDrawable.OVAL);
             if (d.severity == DiagnosticIssue.SEVERITY_CRITICAL) {
-                h.sev.setBackgroundColor(Color.parseColor("#EF5350"));
+                dot.setColor(Color.parseColor("#EF5350"));
                 h.btn.setBackgroundResource(R.drawable.btn_danger);
             } else if (d.severity == DiagnosticIssue.SEVERITY_WARN) {
-                h.sev.setBackgroundColor(Color.parseColor("#FFA726"));
+                dot.setColor(Color.parseColor("#FFA726"));
                 h.btn.setBackgroundResource(R.drawable.btn_warn);
             } else {
-                h.sev.setBackgroundColor(Color.parseColor("#4CAF50"));
+                dot.setColor(Color.parseColor("#4CAF50"));
                 h.btn.setBackgroundResource(R.drawable.btn_dark);
             }
+            h.sev.setBackground(dot);
 
             h.btn.setVisibility(d.action != null ? View.VISIBLE : View.INVISIBLE);
             h.btn.setOnClickListener(new View.OnClickListener() {
