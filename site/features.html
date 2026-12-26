@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features | Android Doctor</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <a class="brand" href="/index.html">
+      <img src="/icon.png" alt="Android Doctor icon" class="brand-icon" />
+      <span>Android <strong>Doctor</strong></span>
+    </a>
+    <nav class="nav-links" id="navMenu">
+      <a href="/index.html">Home</a>
+      <a href="/features.html" class="active-link" data-i18n="navFeatures">Features</a>
+      <a href="/fix-finder.html" data-i18n="navFixFinder">Fix Finder</a>
+      <a href="/install.html" data-i18n="navInstall">Install</a>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <optgroup label="India">
+          <option value="hinglish">Hinglish</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        </optgroup>
+        <optgroup label="Global">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="ar">العربية</option>
+          <option value="ja">日本語</option>
+        </optgroup>
+      </select>
+    </nav>
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="section page-section">
+      <div class="sec-head">
+        <p class="eyebrow">Android Doctor v2.0</p>
+        <h2 data-i18n="featTitle">Core <span class="accent">features</span></h2>
+      </div>
+
+      <div class="clean-list">
+        <div class="list-item">
+          <span class="item-idx">01</span>
+          <div>
+            <h3 data-i18n="f1t">Security Shield</h3>
+            <p data-i18n="f1d">Dedicated radar scan for spyware patterns, hidden APKs, disguised files, and accessibility risks.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="item-idx">02</span>
+          <div>
+            <h3 data-i18n="f2t">Health Score Gauge</h3>
+            <p data-i18n="f2d">Animated circular score tracking RAM, storage, battery health, voltage, temp, and uptime lag.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="item-idx">03</span>
+          <div>
+            <h3 data-i18n="f3t">Deep Junk Cleaner</h3>
+            <p data-i18n="f3d">Safely cleans temp files, logs, thumbnail cache, empty folders, and leftover APKs.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="item-idx">04</span>
+          <div>
+            <h3 data-i18n="f4t">165Hz Speaker Cleaner</h3>
+            <p data-i18n="f4d">Acoustic pulse wave helps clear dust and moisture from your speaker grill.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="item-idx">05</span>
+          <div>
+            <h3 data-i18n="f5t">APK Doctor &amp; Privacy</h3>
+            <p data-i18n="f5d">Flags corrupt APKs, ColorOS <code>LayerDrawable</code> crashes, and sensitive app permissions.</p>
+          </div>
+        </div>
+        <div class="list-item">
+          <span class="item-idx">06</span>
+          <div>
+            <h3 data-i18n="f6t">Hardware &amp; Network Suite</h3>
+            <p data-i18n="f6d">Touch ghost test, dead pixel cycle, torch toggle, Wi-Fi latency check, and sensors report.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-cta">
+        <a href="/downloads/AndroidDoctor.apk" class="btn btn-lg btn-primary" download="AndroidDoctor.apk">
+          <span data-i18n="heroDownload">Download APK (73 KB)</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-wave-wrap">
+    <svg class="footer-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,115 480,10 720,58 C960,106 1200,18 1440,62 L1440,112 L0,112 Z" fill="#a94b40"></path>
+    </svg>
+    <footer class="footer-curvy">Engineered by Manav Dutt</footer>
+  </div>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="/i18n.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

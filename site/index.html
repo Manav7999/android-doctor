@@ -9,17 +9,10 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <!-- Heartbeat Loader -->
   <div id="pageLoader" class="page-loader" aria-label="Loading Android Doctor">
     <div class="heart-rate">
       <svg viewBox="0 0 150 73" height="73px" width="150px" xmlns="http://www.w3.org/2000/svg">
-        <polyline
-          points="0,45.486 38.514,45.486 44.595,33.324 50.676,45.486 57.771,45.486 62.838,55.622 71.959,9 80.067,63.729 84.122,45.486 97.297,45.486 103.379,40.419 110.473,45.486 150,45.486"
-          stroke-miterlimit="10"
-          stroke-width="3"
-          stroke="#c25a4e"
-          fill="none"
-        ></polyline>
+        <polyline points="0,45.486 38.514,45.486 44.595,33.324 50.676,45.486 57.771,45.486 62.838,55.622 71.959,9 80.067,63.729 84.122,45.486 97.297,45.486 103.379,40.419 110.473,45.486 150,45.486" stroke-miterlimit="10" stroke-width="3" stroke="#c25a4e" fill="none"></polyline>
       </svg>
       <div class="fade-in"></div>
       <div class="fade-out"></div>
@@ -28,14 +21,16 @@
   </div>
 
   <header class="navbar" id="navbar">
-    <a class="brand" href="#">
+    <a class="brand" href="/index.html">
       <img src="/icon.png" alt="Android Doctor icon" class="brand-icon" />
       <span>Android <strong>Doctor</strong></span>
     </a>
-    <nav class="nav-links">
-      <a href="#features" data-i18n="navFeatures">Features</a>
-      <a href="#troubleshooter" data-i18n="navFixFinder">Fix Finder</a>
-      <a href="#install" data-i18n="navInstall">Install</a>
+
+    <nav class="nav-links" id="navMenu">
+      <a href="/index.html" class="active-link">Home</a>
+      <a href="/features.html" data-i18n="navFeatures">Features</a>
+      <a href="/fix-finder.html" data-i18n="navFixFinder">Fix Finder</a>
+      <a href="/install.html" data-i18n="navInstall">Install</a>
       <select id="langSelect" class="lang-select" aria-label="Language">
         <optgroup label="India">
           <option value="hinglish">Hinglish</option>
@@ -59,10 +54,15 @@
         </optgroup>
       </select>
     </nav>
+
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">v2.0 &bull; 73 KB &bull; Android 5.1 to 16+</p>
@@ -79,7 +79,6 @@
         </div>
       </div>
 
-      <!-- Interactive Phone Simulator -->
       <div class="phone-wrap">
         <div class="phone-frame">
           <div class="phone-notch"></div>
@@ -95,7 +94,7 @@
             <div class="app-body active" id="mockScan">
               <div class="mock-score-row">
                 <div class="score-ring" id="mockRing">
-                  <span id="mockScore">84</span>
+                  <span id="mockScore">94</span>
                 </div>
                 <div>
                   <div class="score-label" id="mockScoreLabel">Good Health</div>
@@ -107,7 +106,7 @@
               <div class="mini-line-stats">
                 <div><small>RAM FREE</small><strong id="mockRam">412 MB / 3G</strong></div>
                 <div><small>STORAGE</small><strong>19.2 / 25G</strong></div>
-                <div><small>BATTERY</small><strong>68% 34°C</strong></div>
+                <div><small>BATTERY</small><strong>89% 34°C</strong></div>
               </div>
 
               <div class="mock-row warn">
@@ -176,8 +175,8 @@
                 <div class="demo-toast" id="mockToast">Tap any button to preview</div>
               </div>
               <div class="mock-row-block">
-                <div class="apk-title">Dead Pixel Test</div>
-                <div class="apk-meta">Red &rarr; Green &rarr; Blue &rarr; White &rarr; Black</div>
+                <div class="apk-title">Security Shield</div>
+                <div class="apk-meta">Spyware, hidden APKs &amp; file scan</div>
               </div>
             </div>
 
@@ -192,115 +191,13 @@
         <div class="phone-hint" data-i18n="phoneHint">Tap tabs inside the phone to preview</div>
       </div>
     </section>
-
-    <!-- Features -->
-    <section class="section" id="features">
-      <div class="sec-head">
-        <h2 data-i18n="featTitle">Core <span class="accent">features</span></h2>
-      </div>
-
-      <div class="clean-list">
-        <div class="list-item">
-          <span class="item-idx">01</span>
-          <div>
-            <h3 data-i18n="f1t">Security Shield</h3>
-            <p data-i18n="f1d">Dedicated radar scan for spyware patterns, hidden APKs, disguised files, and accessibility risks.</p>
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="item-idx">02</span>
-          <div>
-            <h3 data-i18n="f2t">Health Score Gauge</h3>
-            <p data-i18n="f2d">Animated circular score tracking RAM, storage, battery health, voltage, temp, and uptime lag.</p>
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="item-idx">03</span>
-          <div>
-            <h3 data-i18n="f3t">Deep Junk Cleaner</h3>
-            <p data-i18n="f3d">Safely cleans temp files, logs, thumbnail cache, empty folders, and leftover APKs.</p>
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="item-idx">04</span>
-          <div>
-            <h3 data-i18n="f4t">165Hz Speaker Cleaner</h3>
-            <p data-i18n="f4d">Acoustic pulse wave helps clear dust and moisture from your speaker grill.</p>
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="item-idx">05</span>
-          <div>
-            <h3 data-i18n="f5t">APK Doctor &amp; Privacy</h3>
-            <p data-i18n="f5d">Flags corrupt APKs, ColorOS <code>LayerDrawable</code> crashes, and sensitive app permissions.</p>
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="item-idx">06</span>
-          <div>
-            <h3 data-i18n="f6t">Hardware &amp; Network Suite</h3>
-            <p data-i18n="f6d">Touch ghost test, dead pixel cycle, torch toggle, Wi-Fi latency check, and sensors report.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Fix Finder -->
-    <section class="section" id="troubleshooter">
-      <div class="sec-head">
-        <h2 data-i18n="probHeading">Kya <span class="accent">problem</span> hai?</h2>
-      </div>
-
-      <div class="problem-tabs" id="problemTabs">
-        <button class="prob-btn active" data-prob="speaker" data-i18n="ptSpeaker">Speaker slow hai</button>
-        <button class="prob-btn" data-prob="hang" data-i18n="ptHang">Phone hang / lag</button>
-        <button class="prob-btn" data-prob="apk" data-i18n="ptApk">APK install error</button>
-        <button class="prob-btn" data-prob="storage" data-i18n="ptStorage">Storage full</button>
-      </div>
-
-      <div class="problem-result" id="problemResult">
-        <h3 id="probTitle">Speaker Cleaner (165Hz)</h3>
-        <p id="probDesc">Media volume check karta hai aur 165Hz pulse wave se speaker grill saaf karta hai.</p>
-        <div class="prob-steps" id="probSteps">
-          <span>1. Tests Tab</span>
-          <span>2. Speaker neeche rakho</span>
-          <span>3. Tap Speaker Cleaner</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Simple Install Row -->
-    <section class="section" id="install">
-      <div class="sec-head">
-        <h2 data-i18n="instHeading">3 steps mein <span class="accent">ready</span></h2>
-      </div>
-      <div class="steps-row">
-        <div class="step-item">
-          <span class="step-num">01</span>
-          <h3 data-i18n="s1t">Download</h3>
-          <p data-i18n="s1d"><strong>AndroidDoctor.apk</strong> download karo.</p>
-        </div>
-        <div class="step-item">
-          <span class="step-num">02</span>
-          <h3 data-i18n="s2t">Install</h3>
-          <p data-i18n="s2d">Unknown Sources allow karke install karo.</p>
-        </div>
-        <div class="step-item">
-          <span class="step-num">03</span>
-          <h3 data-i18n="s3t">Scan</h3>
-          <p data-i18n="s3d">Open karo aur 1 tap Scan chalao.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <div class="footer-wave-wrap">
     <svg class="footer-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,64 C240,115 480,10 720,58 C960,106 1200,18 1440,62 L1440,112 L0,112 Z" fill="#a94b40"></path>
     </svg>
-    <footer class="footer-curvy">
-      Engineered by Manav Dutt
-    </footer>
+    <footer class="footer-curvy">Engineered by Manav Dutt</footer>
   </div>
 
   <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">

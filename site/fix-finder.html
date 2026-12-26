@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix Finder | Android Doctor</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <a class="brand" href="/index.html">
+      <img src="/icon.png" alt="Android Doctor icon" class="brand-icon" />
+      <span>Android <strong>Doctor</strong></span>
+    </a>
+    <nav class="nav-links" id="navMenu">
+      <a href="/index.html">Home</a>
+      <a href="/features.html" data-i18n="navFeatures">Features</a>
+      <a href="/fix-finder.html" class="active-link" data-i18n="navFixFinder">Fix Finder</a>
+      <a href="/install.html" data-i18n="navInstall">Install</a>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <optgroup label="India">
+          <option value="hinglish">Hinglish</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        </optgroup>
+        <optgroup label="Global">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="ar">العربية</option>
+          <option value="ja">日本語</option>
+        </optgroup>
+      </select>
+    </nav>
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="section page-section">
+      <div class="sec-head">
+        <p class="eyebrow">Q&amp;A Troubleshooter</p>
+        <h2 data-i18n="probHeading">Kya <span class="accent">problem</span> hai?</h2>
+      </div>
+
+      <div class="problem-tabs" id="problemTabs">
+        <button class="prob-btn active" data-prob="speaker" data-i18n="ptSpeaker">Speaker slow hai</button>
+        <button class="prob-btn" data-prob="hang" data-i18n="ptHang">Phone hang / lag</button>
+        <button class="prob-btn" data-prob="apk" data-i18n="ptApk">APK install error</button>
+        <button class="prob-btn" data-prob="storage" data-i18n="ptStorage">Storage full</button>
+      </div>
+
+      <div class="problem-result" id="problemResult">
+        <h3 id="probTitle">Speaker Cleaner (165Hz)</h3>
+        <p id="probDesc">Media volume check karta hai aur 165Hz pulse wave se speaker grill saaf karta hai.</p>
+        <div class="prob-steps" id="probSteps">
+          <span>1. Tests Tab</span>
+          <span>2. Speaker neeche rakho</span>
+          <span>3. Tap Speaker Cleaner</span>
+        </div>
+      </div>
+
+      <div class="page-cta">
+        <a href="/downloads/AndroidDoctor.apk" class="btn btn-lg btn-primary" download="AndroidDoctor.apk">
+          <span data-i18n="heroDownload">Download APK (73 KB)</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-wave-wrap">
+    <svg class="footer-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,115 480,10 720,58 C960,106 1200,18 1440,62 L1440,112 L0,112 Z" fill="#a94b40"></path>
+    </svg>
+    <footer class="footer-curvy">Engineered by Manav Dutt</footer>
+  </div>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="/i18n.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
