@@ -416,7 +416,7 @@ public class MainActivity extends Activity {
 
         findViewById(R.id.btnSecurityScan).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                runSecurityScanDialog();
+                startActivity(new Intent(MainActivity.this, SecurityActivity.class));
             }
         });
 
