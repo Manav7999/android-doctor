@@ -211,3 +211,17 @@ window.addEventListener('scroll', () => {
 backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+// Heartbeat page loader dismiss
+const pageLoader = document.getElementById('pageLoader');
+if (pageLoader) {
+  const hideLoader = () => pageLoader.classList.add('done');
+  const start = Date.now();
+  window.addEventListener('load', () => {
+    const elapsed = Date.now() - start;
+    const wait = Math.max(0, 1250 - elapsed);
+    setTimeout(hideLoader, wait);
+  });
+  // Safety fallback so loader never stays stuck
+  setTimeout(hideLoader, 3000);
+}

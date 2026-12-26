@@ -462,6 +462,67 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   transform: translateY(-2px);
 }
 
+/* Full-screen Heartbeat Page Loader */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.page-loader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.heart-rate {
+  width: 150px;
+  height: 73px;
+  position: relative;
+  overflow: hidden;
+}
+.heart-rate .fade-in {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+  top: 0;
+  right: 0;
+  animation: heartRateIn 2.2s linear infinite;
+}
+.heart-rate .fade-out {
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  background-color: var(--bg);
+  top: 0;
+  left: -120%;
+  animation: heartRateOut 2.2s linear infinite;
+}
+.loader-label {
+  font-size: 0.92rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.loader-label strong {
+  color: var(--text);
+}
+@keyframes heartRateIn {
+  0% { width: 100%; }
+  50% { width: 0; }
+  100% { width: 0; }
+}
+@keyframes heartRateOut {
+  0% { left: -120%; }
+  30% { left: -120%; }
+  100% { left: 0; }
+}
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 28px 6% 24px; gap: 32px; }
   .cta-row { justify-content: center; }
