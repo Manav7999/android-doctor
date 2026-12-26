@@ -315,7 +315,7 @@
                             android:layout_height="match_parent"
                             android:orientation="vertical"
                             android:gravity="center_vertical"
-                            android:padding="14dp">
+                            android:padding="12dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -332,7 +332,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="Scanning..."
                                 android:textColor="#FFFFFF"
-                                android:textSize="13sp"
+                                android:textSize="12.5sp"
                                 android:textStyle="bold"
                                 android:layout_marginTop="4dp"
                                 android:maxLines="2"
@@ -340,17 +340,17 @@
 
                             <Button
                                 android:id="@+id/btnCleanJunk"
-                                android:layout_width="wrap_content"
-                                android:layout_height="30dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
                                 android:text="Clean Junk"
                                 android:textAllCaps="false"
                                 android:textColor="#FFFFFF"
-                                android:textSize="11sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
-                                android:background="@drawable/btn_dark"
-                                android:paddingLeft="12dp"
-                                android:paddingRight="12dp"
-                                android:layout_marginTop="8dp" />
+                                android:background="@drawable/btn_junk_outline"
+                                android:paddingLeft="10dp"
+                                android:paddingRight="10dp"
+                                android:layout_marginTop="10dp" />
                         </LinearLayout>
                     </com.androiddoctor.app.LiquidCardView>
                 </LinearLayout>
