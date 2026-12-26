@@ -441,9 +441,9 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 2px solid rgba(247, 247, 247, 0.2);
-  background: linear-gradient(135deg, #00e5c3, #a94b40);
-  color: #f7f7f7;
+  border: 2px solid #a94b40;
+  background: #f0f0f0;
+  color: #1f1f1f;
   display: flex;
   align-items: center;
   justify-content: center;
