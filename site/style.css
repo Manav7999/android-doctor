@@ -464,6 +464,7 @@ main { position: relative; z-index: 1; padding-top: 68px; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 28px 6% 24px; gap: 32px; }
+  .cta-row { justify-content: center; }
   .section { padding: 24px 6%; }
   .sec-head { margin-bottom: 18px; }
   .clean-list, .steps-row { grid-template-columns: 1fr; row-gap: 16px; }
