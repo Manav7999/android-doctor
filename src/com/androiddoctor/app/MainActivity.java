@@ -440,7 +440,7 @@ public class MainActivity extends Activity {
         if (heroSec != null) {
             heroSec.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
-                    startActivity(new Intent(MainActivity.this, SecurityActivity.class));
+                    runFullScan(true);
                 }
             });
         }
