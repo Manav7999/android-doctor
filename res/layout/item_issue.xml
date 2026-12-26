@@ -17,10 +17,10 @@
 
         <View
             android:id="@+id/viewSeverity"
-            android:layout_width="11dp"
-            android:layout_height="11dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:layout_gravity="center"
-            android:background="@drawable/circle_icon_bg" />
+            android:background="@drawable/ic_status_ok" />
     </FrameLayout>
 
     <LinearLayout
