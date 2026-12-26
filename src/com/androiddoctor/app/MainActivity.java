@@ -462,8 +462,8 @@ public class MainActivity extends Activity {
         tabApks.setVisibility(tab == TAB_APKS ? View.VISIBLE : View.GONE);
         tabTests.setVisibility(tab == TAB_TESTS ? View.VISIBLE : View.GONE);
 
-        int active = Color.parseColor("#00BFA5");
-        int inactive = Color.parseColor("#8B949E");
+        int active = Color.parseColor("#C25A4E");
+        int inactive = Color.parseColor("#A3A3A3");
         navScan.setTextColor(tab == TAB_SCAN ? active : inactive);
         navApps.setTextColor(tab == TAB_APPS ? active : inactive);
         navApks.setTextColor(tab == TAB_APKS ? active : inactive);
@@ -783,7 +783,7 @@ public class MainActivity extends Activity {
         int scoreColor;
         String label;
         if (score >= 80) {
-            scoreColor = Color.parseColor("#00E676");
+            scoreColor = Color.parseColor("#EAEAEA");
             label = "Good Health";
         } else if (score >= 55) {
             scoreColor = Color.parseColor("#FFA726");
@@ -1513,7 +1513,7 @@ public class MainActivity extends Activity {
                 sev.setBackgroundColor(Color.parseColor("#FFA726"));
                 btn.setBackgroundResource(R.drawable.btn_warn);
             } else {
-                sev.setBackgroundColor(Color.parseColor("#00E676"));
+                sev.setBackgroundColor(Color.parseColor("#EAEAEA"));
                 btn.setBackgroundResource(R.drawable.btn_dark);
             }
 
@@ -1554,10 +1554,10 @@ public class MainActivity extends Activity {
                 badge.setTextColor(Color.parseColor("#FFA726"));
             } else if (a.isSystem) {
                 badge.setText("SYSTEM APP");
-                badge.setTextColor(Color.parseColor("#8B949E"));
+                badge.setTextColor(Color.parseColor("#A3A3A3"));
             } else {
                 badge.setText("USER APP");
-                badge.setTextColor(Color.parseColor("#00BFA5"));
+                badge.setTextColor(Color.parseColor("#C25A4E"));
             }
 
             View.OnClickListener open = new View.OnClickListener() {
@@ -1604,7 +1604,7 @@ public class MainActivity extends Activity {
                 btnInstall.setBackgroundResource(R.drawable.btn_warn);
             } else {
                 status.setText("OK - READY TO INSTALL");
-                status.setTextColor(Color.parseColor("#00E676"));
+                status.setTextColor(Color.parseColor("#EAEAEA"));
                 btnInstall.setText("Install");
                 btnInstall.setBackgroundResource(R.drawable.btn_teal);
             }

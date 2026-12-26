@@ -49,7 +49,7 @@ mockActionBtn.addEventListener('click', () => {
       ramEl.textContent = Math.floor(380 + Math.random() * 180) + ' MB / 3G';
     }
     scoreEl.textContent = val;
-    const c = val >= 80 ? '#00e676' : '#ffa726';
+    const c = val >= 80 ? '#e8e8e8' : '#ffa726';
     scoreEl.style.color = c;
     ringEl.style.borderColor = c;
   }, 35);
