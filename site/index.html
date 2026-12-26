@@ -82,113 +82,20 @@
       <div class="phone-wrap">
         <div class="phone-frame">
           <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="app-header">
-              <div>
-                <div class="app-title">Android Doctor</div>
-                <div class="app-sub" id="mockSub">Device Diagnostics</div>
-              </div>
-              <button class="app-hdr-btn" id="mockActionBtn">Scan</button>
-            </div>
-
-            <div class="app-body active" id="mockScan">
-              <div class="mock-score-row">
-                <div class="score-ring" id="mockRing">
-                  <span id="mockScore">94</span>
-                </div>
-                <div>
-                  <div class="score-label" id="mockScoreLabel">Good Health</div>
-                  <div class="score-meta">Tap <strong>Scan</strong> above to test</div>
-                  <div class="score-note" id="mockNote">2 issues found</div>
-                </div>
-              </div>
-
-              <div class="mini-line-stats">
-                <div><small>RAM FREE</small><strong id="mockRam">412 MB / 3G</strong></div>
-                <div><small>STORAGE</small><strong>19.2 / 25G</strong></div>
-                <div><small>BATTERY</small><strong>89% 34°C</strong></div>
-              </div>
-
-              <div class="mock-row warn">
-                <span class="sev"></span>
-                <div class="iss-txt">
-                  <strong>UI Speed Boost</strong>
-                  <small>Set animation scale to 0.5x</small>
-                </div>
-                <button class="iss-btn warn-btn" data-jump="tests">Open</button>
-              </div>
-              <div class="mock-row crit">
-                <span class="sev"></span>
-                <div class="iss-txt">
-                  <strong>LayerDrawable Bug</strong>
-                  <small>ColorOS installer crashes on APK</small>
-                </div>
-                <button class="iss-btn crit-btn" data-jump="apks">View</button>
-              </div>
-              <div class="mock-row ok">
-                <span class="sev"></span>
-                <div class="iss-txt">
-                  <strong>Date &amp; Time OK</strong>
-                  <small>SSL &amp; Play Services healthy</small>
-                </div>
-              </div>
-            </div>
-
-            <div class="app-body" id="mockApps">
-              <div class="chip-row">
-                <button class="chip active" data-appfilter="user">User Apps</button>
-                <button class="chip" data-appfilter="bloat">Bloatware</button>
-              </div>
-              <div id="mockAppsList"></div>
-            </div>
-
-            <div class="app-body" id="mockApks">
-              <div class="mock-row-block">
-                <div class="apk-title">MiniChat.apk</div>
-                <div class="apk-meta">67.2 KB &bull; v1.3.0</div>
-                <div class="apk-badge warn-txt">LAYER ICON BUG (LayerDrawable)</div>
-                <div class="apk-btns">
-                  <button class="mini-btn warn-btn" id="mockApkDetail">Details</button>
-                  <button class="mini-btn crit-btn">Delete</button>
-                </div>
-              </div>
-              <div class="mock-row-block">
-                <div class="apk-title">AndroidDoctor.apk</div>
-                <div class="apk-meta">99 KB &bull; v5.8</div>
-                <div class="apk-badge ok-txt">READY TO INSTALL</div>
-                <div class="apk-btns">
-                  <button class="mini-btn teal-btn">Install</button>
-                  <button class="mini-btn crit-btn">Delete</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="app-body" id="mockTests">
-              <div class="mock-row-block">
-                <div class="apk-title">Hardware Tests</div>
-                <div class="apk-meta">Tap to preview</div>
-                <div class="test-row">
-                  <button class="mini-btn teal-btn" id="mockVibBtn">Vibrate</button>
-                  <button class="mini-btn teal-btn" id="mockBeepBtn">Speaker</button>
-                </div>
-                <button class="mini-btn warn-btn full-btn" id="mockCleanBtn">Speaker Cleaner (165Hz)</button>
-                <div class="demo-toast" id="mockToast">Tap any button to preview</div>
-              </div>
-              <div class="mock-row-block">
-                <div class="apk-title">Security Shield</div>
-                <div class="apk-meta">Spyware, hidden APKs &amp; file scan</div>
-              </div>
-            </div>
-
-            <div class="app-nav">
-              <button class="nav-tab active" data-tab="scan">Scan</button>
-              <button class="nav-tab" data-tab="apps">Apps</button>
-              <button class="nav-tab" data-tab="apks">APKs</button>
-              <button class="nav-tab" data-tab="tests">Tests</button>
-            </div>
+          <div class="phone-screen" style="background:#0d0d0d;height:auto;">
+            <img
+              id="appShotImg"
+              src="/screenshots/screen-home.jpg"
+              alt="Android Doctor v5.8 real screenshot"
+              style="width:100%;display:block;border-radius:18px;"
+            />
           </div>
         </div>
-        <div class="phone-hint" data-i18n="phoneHint">Tap tabs inside the phone to preview</div>
+        <div class="shot-switch">
+          <button class="shot-btn active" data-shot="/screenshots/screen-home.jpg">Scan</button>
+          <button class="shot-btn" data-shot="/screenshots/screen-apps.jpg">Apps</button>
+        </div>
+        <div class="phone-hint">Real screenshots from Android Doctor v5.8</div>
       </div>
     </section>
   </main>

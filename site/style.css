@@ -348,7 +348,28 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   cursor: pointer;
 }
 .nav-tab.active { color: var(--accent); }
-.phone-hint { margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
+.phone-hint { margin-top: 10px; font-size: 0.78rem; color: var(--muted); }
+.shot-switch {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.shot-btn {
+  background: #1a1a1a;
+  color: var(--muted);
+  border: 1px solid #2e2e2e;
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.shot-btn.active {
+  background: #e8431b;
+  color: #ffffff;
+  border-color: #e8431b;
+}
 
 /* Clean Open Sections — no divider lines between sections! */
 .section {

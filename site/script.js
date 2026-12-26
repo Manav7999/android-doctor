@@ -1,3 +1,16 @@
+// Real screenshot switcher (Home page)
+const appShotImg = document.getElementById('appShotImg');
+const shotBtns = document.querySelectorAll('.shot-btn');
+if (appShotImg && shotBtns.length) {
+  shotBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      shotBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      appShotImg.src = btn.dataset.shot;
+    });
+  });
+}
+
 // Mobile Hamburger Menu
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.getElementById('navMenu');
