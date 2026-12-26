@@ -51,7 +51,7 @@ public class ScoreRingView extends View {
         arcPaint.setColor(arcColor);
 
         scorePaint.setColor(Color.parseColor("#FFFFFF"));
-        scorePaint.setTextSize(48f * d);
+        scorePaint.setTextSize(50f * d);
         scorePaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         scorePaint.setTextAlign(Paint.Align.CENTER);
 
@@ -61,7 +61,7 @@ public class ScoreRingView extends View {
         statusPaint.setTextAlign(Paint.Align.CENTER);
 
         subPaint.setColor(Color.parseColor("#9A9AA0"));
-        subPaint.setTextSize(11.5f * d);
+        subPaint.setTextSize(11f * d);
         subPaint.setTextAlign(Paint.Align.CENTER);
     }
 
@@ -118,11 +118,20 @@ public class ScoreRingView extends View {
         canvas.drawArc(oval, -90f, sweep, false, arcPaint);
         arcPaint.setShader(null);
 
-        // Center Score + Status + Subtext inside the ring
+        // Center Score + Status + 2-line Subtext cleanly inside the ring above the overlapping pill
         float cx = w / 2f;
         float cy = h / 2f;
-        canvas.drawText(String.valueOf(Math.round(animatedScore)), cx, cy + 4f * d, scorePaint);
-        canvas.drawText(statusText, cx, cy + 28f * d, statusPaint);
-        canvas.drawText(subText, cx, cy + 46f * d, subPaint);
+        canvas.drawText(String.valueOf(Math.round(animatedScore)), cx, cy - 10f * d, scorePaint);
+        canvas.drawText(statusText, cx, cy + 16f * d, statusPaint);
+        if (targetScore >= 80) {
+            canvas.drawText("Your device is running", cx, cy + 34f * d, subPaint);
+            canvas.drawText("smoothly", cx, cy + 49f * d, subPaint);
+        } else if (targetScore >= 55) {
+            canvas.drawText("Review suggested", cx, cy + 34f * d, subPaint);
+            canvas.drawText("fixes below", cx, cy + 49f * d, subPaint);
+        } else {
+            canvas.drawText("Optimize your", cx, cy + 34f * d, subPaint);
+            canvas.drawText("phone now", cx, cy + 49f * d, subPaint);
+        }
     }
 }
