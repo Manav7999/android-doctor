@@ -110,6 +110,7 @@ public class MainActivity extends Activity {
     private ScoreRingView scoreRing;
     private TextView tvScoreLabel, tvDeviceLine, tvIssueSummary;
     private TextView tvStatRam, tvStatStorage, tvStatBattery;
+    private LiquidCardView liquidRam, liquidStorage, liquidBattery, liquidJunk;
     private TextView tvJunkStatus;
     private Button btnCleanJunk;
     private JunkScanner.JunkReport lastJunkReport;
@@ -246,6 +247,10 @@ public class MainActivity extends Activity {
         tvStatRam = (TextView) findViewById(R.id.tvStatRam);
         tvStatStorage = (TextView) findViewById(R.id.tvStatStorage);
         tvStatBattery = (TextView) findViewById(R.id.tvStatBattery);
+        liquidRam = (LiquidCardView) findViewById(R.id.liquidRam);
+        liquidStorage = (LiquidCardView) findViewById(R.id.liquidStorage);
+        liquidBattery = (LiquidCardView) findViewById(R.id.liquidBattery);
+        liquidJunk = (LiquidCardView) findViewById(R.id.liquidJunk);
         tvJunkStatus = (TextView) findViewById(R.id.tvJunkStatus);
         btnCleanJunk = (Button) findViewById(R.id.btnCleanJunk);
         listIssues = (ListView) findViewById(R.id.listIssues);
@@ -655,6 +660,7 @@ public class MainActivity extends Activity {
         long totalRamMb = mi.totalMem / (1024L * 1024L);
         int ramFreePct = totalRamMb > 0 ? (int) ((availRamMb * 100L) / totalRamMb) : 50;
         tvStatRam.setText(availRamMb + " MB / " + (totalRamMb / 1024) + "G");
+        if (liquidRam != null) liquidRam.setFillPercent(100 - ramFreePct);
         if (ramFreePct < 10) {
             score -= 15;
             issues.add(new DiagnosticIssue(
@@ -687,6 +693,9 @@ public class MainActivity extends Activity {
         double freeGb = freeBytes / (1024.0 * 1024.0 * 1024.0);
         double totalGb = totalBytes / (1024.0 * 1024.0 * 1024.0);
         tvStatStorage.setText(String.format(Locale.US, "%.1f / %.0f GB", freeGb, totalGb));
+        if (liquidStorage != null && totalGb > 0) {
+            liquidStorage.setFillPercent((float) (((totalGb - freeGb) / totalGb) * 100.0));
+        }
         if (freeGb < 1.0) {
             score -= 20;
             issues.add(new DiagnosticIssue(
@@ -721,6 +730,9 @@ public class MainActivity extends Activity {
         int batPlug = bat != null ? bat.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) : 0;
         float tempC = batTempTenth / 10.0f;
         tvStatBattery.setText(batLevel + "%  " + String.format(Locale.US, "%.1fC", tempC));
+        if (liquidBattery != null && batLevel >= 0) {
+            liquidBattery.setFillPercent(batLevel);
+        }
         if (batHealth == BatteryManager.BATTERY_HEALTH_DEAD || batHealth == BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE || batHealth == BatteryManager.BATTERY_HEALTH_OVERHEAT) {
             score -= 18;
             issues.add(new DiagnosticIssue(
@@ -1022,11 +1034,13 @@ public class MainActivity extends Activity {
                         lastJunkReport = report;
                         int items = report.getTotalItems();
                         if (items == 0) {
-                            tvJunkStatus.setText("Clean! No junk files or empty folders found.");
+                            tvJunkStatus.setText("Clean! No junk found.");
                             btnCleanJunk.setText("Clean");
+                            if (liquidJunk != null) liquidJunk.setFillPercent(10);
                         } else {
-                            tvJunkStatus.setText(items + " item(s) found  •  " + formatSize(report.getTotalBytes()) + " junk");
+                            tvJunkStatus.setText(items + " items\n" + formatSize(report.getTotalBytes()) + " junk");
                             btnCleanJunk.setText("Clean Junk");
+                            if (liquidJunk != null) liquidJunk.setFillPercent(Math.min(88, 22 + items));
                         }
                     }
                 });
