@@ -47,23 +47,24 @@ public class SecurityActivity extends Activity {
         topBar.setBackgroundColor(Color.parseColor("#0D0D0D"));
         topBar.setPadding((int) (12 * d), (int) (12 * d), (int) (16 * d), (int) (12 * d));
 
-        Button btnBack = new Button(this);
-        btnBack.setText("< Back");
-        btnBack.setAllCaps(false);
-        btnBack.setTextColor(Color.parseColor("#EAEAEA"));
-        btnBack.setTextSize(13f);
-        btnBack.setBackgroundColor(Color.TRANSPARENT);
+        android.widget.ImageView btnBack = new android.widget.ImageView(this);
+        btnBack.setImageResource(R.drawable.ic_back);
+        btnBack.setColorFilter(Color.parseColor("#EAEAEA"));
+        btnBack.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        int bp = (int) (8 * d);
+        btnBack.setPadding(bp, bp, bp, bp);
+        btnBack.setClickable(true);
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
         });
-        topBar.addView(btnBack);
+        topBar.addView(btnBack, new LinearLayout.LayoutParams((int) (40 * d), (int) (40 * d)));
 
         TextView title = new TextView(this);
         title.setText("Security Shield");
         title.setTextColor(Color.parseColor("#F0F0F0"));
         title.setTextSize(19f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setPadding((int) (8 * d), 0, 0, 0);
+        title.setPadding((int) (6 * d), 0, 0, 0);
         topBar.addView(title);
         root.addView(topBar);
 
