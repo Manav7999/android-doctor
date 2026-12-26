@@ -105,7 +105,8 @@ public class MainActivity extends Activity {
     private TextView tvHeaderSub;
 
     // Scan UI
-    private TextView tvScore, tvScoreLabel, tvDeviceLine, tvIssueSummary;
+    private ScoreRingView scoreRing;
+    private TextView tvScoreLabel, tvDeviceLine, tvIssueSummary;
     private TextView tvStatRam, tvStatStorage, tvStatBattery;
     private TextView tvJunkStatus;
     private Button btnCleanJunk;
@@ -194,7 +195,7 @@ public class MainActivity extends Activity {
         btnHeaderAction = (Button) findViewById(R.id.btnHeaderAction);
         tvHeaderSub = (TextView) findViewById(R.id.tvHeaderSub);
 
-        tvScore = (TextView) findViewById(R.id.tvScore);
+        scoreRing = (ScoreRingView) findViewById(R.id.scoreRing);
         tvScoreLabel = (TextView) findViewById(R.id.tvScoreLabel);
         tvDeviceLine = (TextView) findViewById(R.id.tvDeviceLine);
         tvIssueSummary = (TextView) findViewById(R.id.tvIssueSummary);
@@ -775,15 +776,14 @@ public class MainActivity extends Activity {
                     new Runnable() { @Override public void run() { switchTab(TAB_APKS); } }));
         }
 
-        // Clamp score & update UI
+        // Clamp score & update animated colored progress ring
         if (score < 0) score = 0;
         if (score > 100) score = 100;
-        tvScore.setText(String.valueOf(score));
 
         int scoreColor;
         String label;
         if (score >= 80) {
-            scoreColor = Color.parseColor("#EAEAEA");
+            scoreColor = Color.parseColor("#4CAF50");
             label = "Good Health";
         } else if (score >= 55) {
             scoreColor = Color.parseColor("#FFA726");
@@ -792,9 +792,7 @@ public class MainActivity extends Activity {
             scoreColor = Color.parseColor("#EF5350");
             label = "Action Needed";
         }
-        tvScore.setTextColor(scoreColor);
-        GradientDrawable ring = (GradientDrawable) tvScore.getBackground().mutate();
-        ring.setStroke(dp(5), scoreColor);
+        scoreRing.setScore(score, scoreColor);
         tvScoreLabel.setText(label);
 
         int actionCount = 0;
@@ -1513,7 +1511,7 @@ public class MainActivity extends Activity {
                 sev.setBackgroundColor(Color.parseColor("#FFA726"));
                 btn.setBackgroundResource(R.drawable.btn_warn);
             } else {
-                sev.setBackgroundColor(Color.parseColor("#EAEAEA"));
+                sev.setBackgroundColor(Color.parseColor("#4CAF50"));
                 btn.setBackgroundResource(R.drawable.btn_dark);
             }
 
