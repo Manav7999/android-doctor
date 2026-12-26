@@ -114,6 +114,8 @@ public class MainActivity extends Activity {
     private Button btnCleanJunk;
     private JunkScanner.JunkReport lastJunkReport;
     private ListView listIssues;
+    private ListView listIssuesPreview;
+    private View diagnosticsSheet;
     private final List<DiagnosticIssue> issues = new ArrayList<DiagnosticIssue>();
     private IssueAdapter issueAdapter;
 
@@ -156,6 +158,7 @@ public class MainActivity extends Activity {
 
         issueAdapter = new IssueAdapter();
         listIssues.setAdapter(issueAdapter);
+        if (listIssuesPreview != null) listIssuesPreview.setAdapter(issueAdapter);
 
         appAdapter = new AppAdapter();
         listApps.setAdapter(appAdapter);
@@ -218,6 +221,8 @@ public class MainActivity extends Activity {
         tvJunkStatus = (TextView) findViewById(R.id.tvJunkStatus);
         btnCleanJunk = (Button) findViewById(R.id.btnCleanJunk);
         listIssues = (ListView) findViewById(R.id.listIssues);
+        listIssuesPreview = (ListView) findViewById(R.id.listIssuesPreview);
+        diagnosticsSheet = findViewById(R.id.diagnosticsSheet);
 
         btnFilterUser = (Button) findViewById(R.id.btnFilterUser);
         btnFilterBloat = (Button) findViewById(R.id.btnFilterBloat);
@@ -390,6 +395,25 @@ public class MainActivity extends Activity {
             }
         });
 
+        View openDiag = findViewById(R.id.btnOpenDiagnostics);
+        if (openDiag != null) {
+            openDiag.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { openDiagnosticsSheet(); }
+            });
+        }
+        View closeDiag = findViewById(R.id.btnCloseDiagnostics);
+        if (closeDiag != null) {
+            closeDiag.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { closeDiagnosticsSheet(); }
+            });
+        }
+        View handleDiag = findViewById(R.id.sheetHandle);
+        if (handleDiag != null) {
+            handleDiag.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { closeDiagnosticsSheet(); }
+            });
+        }
+
         btnCopyReport.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 try {
@@ -487,7 +511,47 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void openDiagnosticsSheet() {
+        if (diagnosticsSheet == null) return;
+        float h = getResources().getDisplayMetrics().heightPixels;
+        diagnosticsSheet.setTranslationY(h);
+        diagnosticsSheet.setVisibility(View.VISIBLE);
+        diagnosticsSheet.animate()
+                .translationY(0f)
+                .setDuration(280)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
+    }
+
+    private void closeDiagnosticsSheet() {
+        if (diagnosticsSheet == null || diagnosticsSheet.getVisibility() != View.VISIBLE) return;
+        float h = getResources().getDisplayMetrics().heightPixels;
+        diagnosticsSheet.animate()
+                .translationY(h)
+                .setDuration(230)
+                .setInterpolator(new android.view.animation.AccelerateInterpolator())
+                .withEndAction(new Runnable() {
+                    @Override public void run() {
+                        diagnosticsSheet.setVisibility(View.GONE);
+                        diagnosticsSheet.setTranslationY(0f);
+                    }
+                })
+                .start();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (diagnosticsSheet != null && diagnosticsSheet.getVisibility() == View.VISIBLE) {
+            closeDiagnosticsSheet();
+            return;
+        }
+        super.onBackPressed();
+    }
+
     private void switchTab(int tab) {
+        if (diagnosticsSheet != null && diagnosticsSheet.getVisibility() == View.VISIBLE) {
+            closeDiagnosticsSheet();
+        }
         currentTab = tab;
         tabScan.setVisibility(tab == TAB_SCAN ? View.VISIBLE : View.GONE);
         tabApps.setVisibility(tab == TAB_APPS ? View.VISIBLE : View.GONE);

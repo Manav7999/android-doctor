@@ -306,24 +306,60 @@
                     android:paddingRight="12dp" />
             </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Diagnostic Results & Fixes Slide-Up Trigger Card -->
+            <LinearLayout
+                android:id="@+id/btnOpenDiagnostics"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="DIAGNOSTIC RESULTS &amp; FIXES"
-                android:textColor="#8E8E93"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="6dp"
-                android:paddingLeft="2dp" />
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:background="@drawable/card_bg"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="12dp"
+                android:layout_marginTop="10dp"
+                android:clickable="true">
+
+                <View
+                    android:layout_width="36dp"
+                    android:layout_height="4dp"
+                    android:background="#444444"
+                    android:layout_marginBottom="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="DIAGNOSTIC RESULTS &amp; FIXES"
+                        android:textColor="#F2F2F7"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Open Full View &#x2191;"
+                        android:textColor="#FF7A18"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
 
             <ListView
-                android:id="@+id/listIssues"
+                android:id="@+id/listIssuesPreview"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:divider="@android:color/transparent"
                 android:dividerHeight="8dp"
+                android:layout_marginTop="8dp"
                 android:clipToPadding="false"
                 android:paddingBottom="10dp" />
         </LinearLayout>
@@ -820,6 +856,68 @@
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
+
+        <!-- Full-Screen Slide-Up Diagnostic Results Sheet -->
+        <LinearLayout
+            android:id="@+id/diagnosticsSheet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#0D0D0D"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingTop="10dp"
+            android:visibility="gone"
+            android:clickable="true">
+
+            <View
+                android:id="@+id/sheetHandle"
+                android:layout_width="42dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:background="#555555"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Diagnostic Results &amp; Fixes"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnCloseDiagnostics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:text="Close &#x2193;"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/btn_dark"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/listIssues"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="8dp"
+                android:clipToPadding="false"
+                android:paddingBottom="14dp" />
+        </LinearLayout>
     </FrameLayout>
 
     <!-- Bottom Nav Top Hairline -->
