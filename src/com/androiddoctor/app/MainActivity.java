@@ -556,6 +556,12 @@ public class MainActivity extends Activity {
                 @Override public void onClick(View v) { closeDiagnosticsSheet(); }
             });
         }
+        View headerDiag = findViewById(R.id.diagnosticsHeader);
+        if (headerDiag != null) {
+            headerDiag.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { closeDiagnosticsSheet(); }
+            });
+        }
 
         View headerMenu = findViewById(R.id.btnHeaderMenu);
         if (headerMenu != null) {
