@@ -132,42 +132,20 @@ public class LiquidCardView extends FrameLayout {
         // Back wave (slower, deeper ember)
         drawWave(canvas, w, h, waterY + 2f * d, amp, phase + 1.8f, wavePaintBack);
 
-        // Front wave (deep dark blue gradient fading into dark/light card)
+        // Front wave: smooth frosted white-blue top blending into rich royal blue & deep navy
         LinearGradient grad = new LinearGradient(
-                0, waterY, 0, h,
-                Color.parseColor("#1D4ED8"),
-                Color.parseColor(lightMode ? "#60A5FA" : "#0B1A3D"),
+                0, waterY - 4f * d, 0, h,
+                new int[] {
+                        Color.parseColor("#E8F1FF"),
+                        Color.parseColor("#3B82F6"),
+                        Color.parseColor("#1D4ED8"),
+                        Color.parseColor(lightMode ? "#60A5FA" : "#0B1A3D")
+                },
+                new float[] { 0.0f, 0.16f, 0.45f, 1.0f },
                 Shader.TileMode.CLAMP);
         wavePaint.setShader(grad);
         drawWave(canvas, w, h, waterY, amp, phase, wavePaint);
         wavePaint.setShader(null);
-
-        // White glossy foam crest along the top edge of the front wave
-        crestPaint.setStrokeWidth(1.8f * d);
-        crestPath.reset();
-        float step = 8f;
-        boolean first = true;
-        for (float x = 0; x <= w + step; x += step) {
-            float y = waterY + (float) Math.sin((x / w) * 2.2 * Math.PI + phase) * amp;
-            if (first) { crestPath.moveTo(x, y); first = false; }
-            else crestPath.lineTo(x, y);
-        }
-        canvas.drawPath(crestPath, crestPaint);
-
-        // Subtle rising white micro-bubbles inside the fluid for depth & texture
-        float fluidH = Math.max(1f, h - waterY);
-        float pNorm = (float) (phase / (2.0 * Math.PI));
-        float[] bxFracs = new float[] { 0.16f, 0.34f, 0.56f, 0.74f, 0.87f };
-        float[] brDp    = new float[] { 2.6f,  1.8f,  3.1f,  2.1f,  1.6f };
-        float[] bOff    = new float[] { 0.0f,  0.35f, 0.62f, 0.18f, 0.80f };
-        for (int i = 0; i < bxFracs.length; i++) {
-            float prog = (pNorm + bOff[i]) % 1f;
-            float by = h - prog * fluidH * 0.92f;
-            float bx = w * bxFracs[i] + (float) Math.sin(phase + i * 1.4) * (3.5f * d);
-            int alpha = (int) (Math.sin(prog * Math.PI) * 85);
-            bubblePaint.setAlpha(alpha);
-            canvas.drawCircle(bx, by, brDp[i] * d, bubblePaint);
-        }
 
         canvas.restore();
 
