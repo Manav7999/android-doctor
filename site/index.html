@@ -65,7 +65,12 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">v7.6 &bull; 103 KB &bull; Android 5.1 to 16+</p>
+        <button type="button" class="version-pill" id="versionPill" aria-haspopup="dialog" aria-controls="verModal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="ver-tag">LATEST</span>
+          <span class="ver-text">v7.6 &bull; 103 KB &bull; Android 5.1–16+</span>
+          <svg class="ver-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
         <h1 data-i18n="heroTitle">Apne Android phone ko <span class="accent">scan, protect &amp; fix</span> karo.</h1>
         <p class="subtitle" data-i18n="heroSub">
           Security Shield, Health Score gauge, deep junk cleaner, 165Hz speaker cleaner, APK bug detector, aur hardware tests. Free, offline, no root, zero ads.
@@ -103,6 +108,30 @@
       <path d="M0,64 C240,115 480,10 720,58 C960,106 1200,18 1440,62 L1440,112 L0,112 Z" fill="#1d4ed8"></path>
     </svg>
     <footer class="footer-curvy">Engineered by Manav Dutt</footer>
+  </div>
+
+  <div class="ver-modal" id="verModal" role="dialog" aria-modal="true" aria-labelledby="verModalTitle" aria-hidden="true">
+    <div class="ver-modal-card">
+      <div class="ver-modal-head">
+        <div>
+          <span class="ver-tag">LATEST RELEASE</span>
+          <h3 id="verModalTitle">Android Doctor v7.6</h3>
+        </div>
+        <button type="button" class="ver-close" id="verClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="ver-specs">
+        <span><strong>103 KB</strong> APK</span>
+        <span><strong>5.1 – 16+</strong> Android</span>
+        <span><strong>Offline</strong> No Ads</span>
+      </div>
+      <ul class="ver-notes">
+        <li>Thick 16dp Score Ring with liquid blue-white gradient.</li>
+        <li>Full Dark Blue + Crisp White UI overhaul with Light &amp; Dark modes.</li>
+        <li>Tap anywhere on Diagnostics header bar to close the sheet.</li>
+        <li>Security Shield, Deep Junk Cleaner &amp; 165Hz Speaker Cleaner built in.</li>
+      </ul>
+      <a href="/downloads/AndroidDoctor.apk" class="btn btn-lg btn-primary ver-dl-btn" download="AndroidDoctor.apk">Download v7.6 APK (103 KB)</a>
+    </div>
   </div>
 
   <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
