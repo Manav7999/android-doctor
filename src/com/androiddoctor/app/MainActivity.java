@@ -246,11 +246,12 @@ public class MainActivity extends Activity {
         int id = v.getId();
         if (id == R.id.btnHeaderMenu && v instanceof ImageView) {
             ((ImageView) v).setColorFilter(Color.parseColor("#111111"));
+        } else if (id == R.id.btnCloseDiagnostics && v instanceof ImageView) {
+            ((ImageView) v).setColorFilter(Color.parseColor("#111111"));
         } else if (id == R.id.btnHeaderAction || id == R.id.btnOpenDev || id == R.id.btnOpenStorage
                 || id == R.id.btnOpenSecurity || id == R.id.btnOpenDate || id == R.id.btnTestScreen
                 || id == R.id.btnTestTouch || id == R.id.btnTestTorch || id == R.id.btnPrivacyAudit
-                || id == R.id.btnPowerMode || id == R.id.btnAppLang || id == R.id.btnShareReport
-                || id == R.id.btnCloseDiagnostics) {
+                || id == R.id.btnPowerMode || id == R.id.btnAppLang || id == R.id.btnShareReport) {
             v.setBackgroundResource(R.drawable.btn_dark_light);
             if (v instanceof TextView) ((TextView) v).setTextColor(Color.parseColor("#111111"));
         }
