@@ -1,12 +1,13 @@
 :root {
   --bg: #0d0d0d;
-  --surface: #161616;
+  --surface: #141414;
   --border: rgba(255, 255, 255, 0.09);
   --text: #f5f5f5;
   --muted: #8e8e93;
-  --accent: #ff6b1a;
-  --accent-bright: #e8e8e8;
-  --warn: #f59e0b;
+  --accent: #3b82f6;
+  --accent-dark: #1d4ed8;
+  --accent-bright: #e8f1ff;
+  --warn: #60a5fa;
   --danger: #ef5350;
 }
 
@@ -110,8 +111,8 @@ body {
   gap: 7px;
   padding: 9px 18px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #00e5c3, #ff6b1a);
-  color: #f7f7f7;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: none;
@@ -138,7 +139,7 @@ body {
 .btn:hover { transform: translateY(-1px); opacity: 0.94; }
 .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
 .btn-lg { padding: 13px 24px; font-size: 0.98rem; }
-.btn-primary { background: linear-gradient(135deg, #e8431b, #ff8a00); color: #ffffff; }
+.btn-primary { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; }
 
 .link-cta {
   color: var(--text);
@@ -254,7 +255,7 @@ main { position: relative; z-index: 1; padding-top: 68px; }
 }
 .score-label { font-size: 0.88rem; font-weight: 700; }
 .score-meta { font-size: 0.65rem; color: var(--muted); }
-.score-note { font-size: 0.67rem; color: #ff8a00; margin-top: 2px; }
+.score-note { font-size: 0.67rem; color: #60a5fa; margin-top: 2px; }
 
 .mini-line-stats {
   display: grid;
@@ -291,9 +292,9 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   color: #fff;
   cursor: pointer;
 }
-.warn-btn { background: #d97706; }
+.warn-btn { background: #1e40af; }
 .crit-btn { background: #c62828; }
-.teal-btn { background: #ff6b1a; }
+.teal-btn { background: #1d4ed8; }
 
 .chip-row { display: flex; gap: 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
 .chip {
@@ -316,7 +317,7 @@ main { position: relative; z-index: 1; padding-top: 68px; }
 .apk-title { font-size: 0.78rem; font-weight: 700; }
 .apk-meta { font-size: 0.63rem; color: var(--muted); margin-top: 2px; }
 .apk-badge { font-size: 0.64rem; font-weight: 700; margin: 4px 0 8px; }
-.warn-txt { color: #ffa726; }
+.warn-txt { color: #60a5fa; }
 .ok-txt { color: var(--accent-bright); }
 .apk-btns, .test-row { display: flex; gap: 6px; margin-top: 8px; }
 .mini-btn {
@@ -366,9 +367,9 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   transition: all 0.2s ease;
 }
 .shot-btn.active {
-  background: #e8431b;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #e8431b;
+  border-color: #3b82f6;
 }
 
 /* Clean Open Sections — no divider lines between sections! */
@@ -471,7 +472,7 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   margin-bottom: -2px;
 }
 .footer-curvy {
-  background: #e8431b;
+  background: #1d4ed8;
   color: #ffffff;
   text-align: center;
   padding: 20px 20px 34px;
@@ -491,9 +492,9 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 2px solid #ff6b1a;
-  background: #f5f5f5;
-  color: #0d0d0d;
+  border: 2px solid #3b82f6;
+  background: #ffffff;
+  color: #1d4ed8;
   display: flex;
   align-items: center;
   justify-content: center;
