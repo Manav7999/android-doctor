@@ -288,7 +288,7 @@ public class MainActivity extends Activity {
             }
         }
         if (id == R.id.btnOpenDiagnostics) {
-            v.setBackgroundResource(R.drawable.btn_diag_pill);
+            v.setBackgroundResource(R.drawable.btn_diag_realism);
             if (v instanceof ViewGroup) {
                 ViewGroup vg = (ViewGroup) v;
                 for (int i = 0; i < vg.getChildCount(); i++) {

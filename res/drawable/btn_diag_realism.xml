@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <!-- Outer metallic rim glow -->
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="16dp" />
+                    <gradient
+                        android:type="radial"
+                        android:gradientRadius="260dp"
+                        android:centerX="0.80"
+                        android:centerY="0.0"
+                        android:startColor="#FFFFFF"
+                        android:endColor="#181B1B" />
+                </shape>
+            </item>
+            <!-- Pressed bright cyan/blue inner -->
+            <item android:top="2dp" android:bottom="2dp" android:left="2dp" android:right="2dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="14dp" />
+                    <gradient
+                        android:type="radial"
+                        android:gradientRadius="220dp"
+                        android:centerX="0.0"
+                        android:centerY="1.0"
+                        android:startColor="#3FE9FF"
+                        android:centerColor="#1D4ED8"
+                        android:endColor="#0F1111" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <!-- Outer metallic rim: radial white highlight at top-right (80%, -10%) -->
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="16dp" />
+                    <gradient
+                        android:type="radial"
+                        android:gradientRadius="280dp"
+                        android:centerX="0.82"
+                        android:centerY="-0.08"
+                        android:startColor="#FFFFFF"
+                        android:centerColor="#4A4F4F"
+                        android:endColor="#181B1B" />
+                </shape>
+            </item>
+            <!-- Inner dark glass body (2dp inset for crisp metallic border) -->
+            <item android:top="2dp" android:bottom="2dp" android:left="2dp" android:right="2dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="14dp" />
+                    <gradient
+                        android:type="radial"
+                        android:gradientRadius="260dp"
+                        android:centerX="0.82"
+                        android:centerY="-0.25"
+                        android:startColor="#6E6E6E"
+                        android:centerColor="#1A1C1C"
+                        android:endColor="#0F1111" />
+                </shape>
+            </item>
+            <!-- Bottom-left cyan/blue ambient blob glow (#3fe9ff -> #0000ff -> transparent) -->
+            <item android:top="2dp" android:bottom="2dp" android:left="2dp" android:right="2dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="14dp" />
+                    <gradient
+                        android:type="radial"
+                        android:gradientRadius="140dp"
+                        android:centerX="0.02"
+                        android:centerY="1.0"
+                        android:startColor="#AA3FE9FF"
+                        android:centerColor="#550044FF"
+                        android:endColor="#00000000" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

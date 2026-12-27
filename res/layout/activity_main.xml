@@ -362,14 +362,14 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Sleek Pill Button to Open Full-Screen Diagnostic Results & Fixes -->
+            <!-- Realism Glassmorphic Button (Uiverse style) to Open Full-Screen Diagnostic Results & Fixes -->
             <LinearLayout
                 android:id="@+id/btnOpenDiagnostics"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:orientation="horizontal"
                 android:gravity="center"
-                android:background="@drawable/btn_diag_pill"
+                android:background="@drawable/btn_diag_realism"
                 android:paddingLeft="24dp"
                 android:paddingRight="20dp"
                 android:layout_marginTop="12dp"
