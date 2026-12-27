@@ -1,14 +1,50 @@
-// Real screenshot switcher (Home page)
-const appShotImg = document.getElementById('appShotImg');
-const shotBtns = document.querySelectorAll('.shot-btn');
-if (appShotImg && shotBtns.length) {
-  shotBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      shotBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      appShotImg.src = btn.dataset.shot;
+// Auto-rotating real screenshot carousel inside phone frame (Home page)
+const shotCarousel = document.getElementById('shotCarousel');
+const shotDotsWrap = document.getElementById('shotDots');
+const shotLabel = document.getElementById('shotLabel');
+if (shotCarousel && shotDotsWrap) {
+  const slides = Array.from(shotCarousel.querySelectorAll('.shot-slide'));
+  let currentIdx = 0;
+  let slideTimer = null;
+
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'shot-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', slide.dataset.label || `Slide ${i + 1}`);
+    dot.addEventListener('click', () => {
+      showSlide(i);
+      restartTimer();
     });
+    shotDotsWrap.appendChild(dot);
   });
+
+  const dots = Array.from(shotDotsWrap.querySelectorAll('.shot-dot'));
+
+  function showSlide(idx) {
+    currentIdx = (idx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+    if (shotLabel) {
+      shotLabel.textContent = `${slides[currentIdx].dataset.label} • Android Doctor v7.6`;
+    }
+  }
+
+  function startTimer() {
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(() => showSlide(currentIdx + 1), 2800);
+  }
+
+  function restartTimer() {
+    startTimer();
+  }
+
+  shotCarousel.addEventListener('mouseenter', () => {
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+  });
+  shotCarousel.addEventListener('mouseleave', startTimer);
+
+  startTimer();
 }
 
 // Mobile Hamburger Menu

@@ -349,27 +349,48 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   cursor: pointer;
 }
 .nav-tab.active { color: var(--accent); }
-.phone-hint { margin-top: 10px; font-size: 0.78rem; color: var(--muted); }
-.shot-switch {
+.phone-hint { margin-top: 8px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+.shot-carousel {
+  position: relative;
+  background: #0d0d0d;
+  aspect-ratio: 9 / 20;
+  height: auto;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.shot-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+}
+.shot-slide.active {
+  opacity: 1;
+}
+.shot-dots {
   display: flex;
-  gap: 8px;
-  margin-top: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
 }
-.shot-btn {
-  background: #1a1a1a;
-  color: var(--muted);
-  border: 1px solid #2e2e2e;
+.shot-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
-  padding: 6px 18px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  border: none;
+  padding: 0;
+  background: #2f2f35;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: width 0.25s ease, background 0.25s ease;
 }
-.shot-btn.active {
-  background: #1d4ed8;
-  color: #ffffff;
-  border-color: #3b82f6;
+.shot-dot.active {
+  width: 22px;
+  background: #3b82f6;
 }
 
 /* Clean Open Sections — no divider lines between sections! */
@@ -377,33 +398,6 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   max-width: 1120px;
   margin: 0 auto;
   padding: 36px 6%;
-}
-.gallery-section {
-  padding-top: 24px;
-}
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.gallery-item {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.gallery-item img {
-  width: 100%;
-  border-radius: 22px;
-  border: 1.5px solid #262626;
-  display: block;
-  background: #0d0d0d;
-}
-.gallery-item figcaption {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--muted);
 }
 .sec-head { max-width: 640px; margin-bottom: 24px; }
 .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; margin-bottom: 8px; }
@@ -603,13 +597,6 @@ main { position: relative; z-index: 1; padding-top: 68px; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 28px 6% 24px; gap: 32px; }
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-  .gallery-item img {
-    border-radius: 16px;
-  }
   .cta-row { justify-content: center; }
   .section { padding: 28px 6%; }
   .page-section { min-height: calc(100vh - 190px); padding-top: 28px; }

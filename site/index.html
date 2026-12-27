@@ -82,54 +82,18 @@
       <div class="phone-wrap">
         <div class="phone-frame">
           <div class="phone-notch"></div>
-          <div class="phone-screen" style="background:#0d0d0d;height:auto;">
-            <img
-              id="appShotImg"
-              src="/screenshots/screen-home.png"
-              alt="Android Doctor v7.6 real screenshot"
-              style="width:100%;display:block;border-radius:18px;"
-            />
+          <div class="phone-screen shot-carousel" id="shotCarousel">
+            <img id="appShotImg" class="shot-slide active" src="/screenshots/screen-home.png" alt="Scan Dashboard" data-label="Scan Dashboard" />
+            <img class="shot-slide" src="/screenshots/screen-diagnostics.png" alt="Diagnostics & Fixes" data-label="Diagnostics & Fixes" />
+            <img class="shot-slide" src="/screenshots/screen-security.png" alt="Security Shield" data-label="Security Shield" />
+            <img class="shot-slide" src="/screenshots/screen-apps.png" alt="Apps Manager" data-label="Apps Manager" />
+            <img class="shot-slide" src="/screenshots/screen-apks.png" alt="APK Doctor" data-label="APK Doctor" />
+            <img class="shot-slide" src="/screenshots/screen-tests.png" alt="Hardware Tests" data-label="Hardware Tests" />
+            <img class="shot-slide" src="/screenshots/screen-settings.png" alt="Settings & Privacy" data-label="Settings & Privacy" />
           </div>
         </div>
-        <div class="phone-hint">Real screenshot from Android Doctor v7.6</div>
-      </div>
-    </section>
-
-    <section class="section gallery-section" id="screenshots">
-      <div class="sec-head">
-        <p class="eyebrow">Android Doctor v7.6</p>
-        <h2>All app <span class="accent">screenshots</span></h2>
-        <p>Every screen captured directly from a live Android device.</p>
-      </div>
-      <div class="gallery-grid">
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-home.png" alt="Scan Dashboard" loading="lazy" />
-          <figcaption>Scan Dashboard</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-diagnostics.png" alt="Diagnostic Results & Fixes" loading="lazy" />
-          <figcaption>Diagnostics &amp; Fixes</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-security.png" alt="Security Shield" loading="lazy" />
-          <figcaption>Security Shield</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-apps.png" alt="Apps & Bloatware Manager" loading="lazy" />
-          <figcaption>Apps Manager</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-apks.png" alt="APK Compatibility & Cleanup" loading="lazy" />
-          <figcaption>APK Doctor</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-tests.png" alt="Hardware Quick Tests" loading="lazy" />
-          <figcaption>Hardware Tests</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img src="/screenshots/screen-settings.png" alt="Settings & Privacy" loading="lazy" />
-          <figcaption>Settings &amp; Privacy</figcaption>
-        </figure>
+        <div class="shot-dots" id="shotDots" aria-label="Screenshot slides"></div>
+        <div class="phone-hint" id="shotLabel">Scan Dashboard &bull; Android Doctor v7.6</div>
       </div>
     </section>
   </main>
