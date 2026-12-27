@@ -172,52 +172,6 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   text-transform: uppercase;
   margin-bottom: 14px;
 }
-
-/* Simple continuous scrolling version ticker */
-.ver-ticker {
-  position: relative;
-  overflow: hidden;
-  max-width: 440px;
-  margin-bottom: 16px;
-  padding: 6px 0;
-  border-top: 1px solid rgba(59, 130, 246, 0.28);
-  border-bottom: 1px solid rgba(59, 130, 246, 0.28);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.ver-ticker-track {
-  display: flex;
-  width: max-content;
-  gap: 28px;
-  animation: verScroll 16s linear infinite;
-}
-.ver-ticker:hover .ver-ticker-track {
-  animation-play-state: paused;
-}
-.ver-ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  font-size: 0.82rem;
-  color: #b6c8eb;
-  letter-spacing: 0.02em;
-}
-.ver-ticker-item strong {
-  color: #e8f1ff;
-  font-weight: 700;
-}
-.ticker-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #3b82f6;
-}
-@keyframes verScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
 .hero h1 {
   font-size: clamp(2.2rem, 4.5vw, 3.45rem);
   line-height: 1.1;
@@ -643,7 +597,6 @@ main { position: relative; z-index: 1; padding-top: 68px; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 28px 6% 24px; gap: 32px; }
-  .ver-ticker { margin: 0 auto 16px; width: 100%; }
   .cta-row { justify-content: center; }
   .section { padding: 28px 6%; }
   .page-section { min-height: calc(100vh - 190px); padding-top: 28px; }
