@@ -207,7 +207,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="RAM FREE"
-                                android:textColor="#FFD5C2"
+                                android:textColor="#DBEAFE"
                                 android:textSize="11sp"
                                 android:textStyle="bold"
                                 android:letterSpacing="0.06" />
@@ -242,7 +242,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="STORAGE FREE"
-                                android:textColor="#FFD5C2"
+                                android:textColor="#DBEAFE"
                                 android:textSize="11sp"
                                 android:textStyle="bold"
                                 android:letterSpacing="0.06" />
@@ -285,7 +285,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="BATTERY"
-                                android:textColor="#FFD5C2"
+                                android:textColor="#DBEAFE"
                                 android:textSize="11sp"
                                 android:textStyle="bold"
                                 android:letterSpacing="0.06" />
@@ -324,7 +324,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="DEEP JUNK"
-                                android:textColor="#FFD5C2"
+                                android:textColor="#DBEAFE"
                                 android:textSize="10.5sp"
                                 android:textStyle="bold"
                                 android:letterSpacing="0.06" />
@@ -997,7 +997,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Scan"
-                android:textColor="#FF6B1A"
+                android:textColor="#3B82F6"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:layout_marginTop="2dp" />

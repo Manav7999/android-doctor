@@ -406,9 +406,9 @@ public class SecurityActivity extends Activity {
                 botColor = Color.parseColor("#B71C1C");
                 rimColor = Color.parseColor("#FFCDD2");
             } else {
-                topColor = Color.parseColor("#FF8A00");
-                botColor = Color.parseColor("#E8431B");
-                rimColor = Color.parseColor("#FFD2B5");
+                topColor = Color.parseColor("#3B82F6");
+                botColor = Color.parseColor("#1D4ED8");
+                rimColor = Color.parseColor("#BFDBFE");
             }
 
             // Show subtle pulse ring ONLY while actively scanning (no static overlapping circle!)

@@ -304,8 +304,8 @@ public class MainActivity extends Activity {
         if (v instanceof TextView && !(v instanceof Button)) {
             TextView tv = (TextView) v;
             int tc = tv.getCurrentTextColor();
-            if (tc == Color.parseColor("#FFD5C2")) {
-                tv.setTextColor(Color.parseColor("#E8431B"));
+            if (tc == Color.parseColor("#DBEAFE")) {
+                tv.setTextColor(Color.parseColor("#1D4ED8"));
             } else if (tc == Color.WHITE || tc == Color.parseColor("#FFFFFF")) {
                 tv.setTextColor(Color.parseColor("#111111"));
             }
@@ -712,7 +712,7 @@ public class MainActivity extends Activity {
         tabApks.setVisibility(tab == TAB_APKS ? View.VISIBLE : View.GONE);
         tabTests.setVisibility(tab == TAB_TESTS ? View.VISIBLE : View.GONE);
 
-        int activeColor = Color.parseColor("#FF6B1A");
+        int activeColor = Color.parseColor("#3B82F6");
         int inactiveColor = Color.parseColor("#8E8E93");
 
         navScanText.setTextColor(tab == TAB_SCAN ? activeColor : inactiveColor);
@@ -1996,7 +1996,7 @@ public class MainActivity extends Activity {
                 h.badge.setTextColor(Color.parseColor("#8E8E93"));
             } else {
                 h.badge.setText("USER APP");
-                h.badge.setTextColor(Color.parseColor("#FF8A00"));
+                h.badge.setTextColor(Color.parseColor("#3B82F6"));
             }
 
             View.OnClickListener open = new View.OnClickListener() {

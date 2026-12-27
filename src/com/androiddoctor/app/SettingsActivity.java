@@ -191,7 +191,7 @@ public class SettingsActivity extends Activity {
                 });
 
         TextView about = new TextView(this);
-        about.setText("Android Doctor v5.0  •  minSdk 21 → targetSdk 34\nDevice: "
+        about.setText("Android Doctor v7.0  •  minSdk 21 → targetSdk 34\nDevice: "
                 + Build.MANUFACTURER + " " + Build.MODEL + " (Android " + Build.VERSION.RELEASE + ")\n"
                 + "Engineered by Manav Dutt");
         about.setTextColor(subColor);
@@ -251,7 +251,7 @@ public class SettingsActivity extends Activity {
 
         TextView b = new TextView(this);
         b.setText(badge);
-        b.setTextColor(Color.parseColor("#FF7A18"));
+        b.setTextColor(Color.parseColor("#3B82F6"));
         b.setTextSize(12f);
         b.setTypeface(null, android.graphics.Typeface.BOLD);
         row.addView(b);

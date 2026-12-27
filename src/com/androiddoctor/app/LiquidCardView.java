@@ -46,7 +46,7 @@ public class LiquidCardView extends FrameLayout {
         borderPaint.setColor(Color.parseColor("#262626"));
         borderPaint.setStyle(Paint.Style.STROKE);
 
-        wavePaintBack.setColor(Color.parseColor("#3B1C10"));
+        wavePaintBack.setColor(Color.parseColor("#132852"));
         wavePaintBack.setStyle(Paint.Style.FILL);
 
         wavePaint.setStyle(Paint.Style.FILL);
@@ -70,7 +70,7 @@ public class LiquidCardView extends FrameLayout {
         this.lightMode = light;
         bgPaint.setColor(Color.parseColor(light ? "#FFFFFF" : "#141414"));
         borderPaint.setColor(Color.parseColor(light ? "#E2E2E8" : "#262626"));
-        wavePaintBack.setColor(Color.parseColor(light ? "#FFD8C7" : "#3B1C10"));
+        wavePaintBack.setColor(Color.parseColor(light ? "#BFDBFE" : "#132852"));
         invalidate();
     }
 
@@ -125,8 +125,8 @@ public class LiquidCardView extends FrameLayout {
         // Front wave (deep ember gradient fading into dark/light card)
         LinearGradient grad = new LinearGradient(
                 0, waterY, 0, h,
-                Color.parseColor("#E8431B"),
-                Color.parseColor(lightMode ? "#FF8A50" : "#4D1A0C"),
+                Color.parseColor("#1D4ED8"),
+                Color.parseColor(lightMode ? "#60A5FA" : "#0B1A3D"),
                 Shader.TileMode.CLAMP);
         wavePaint.setShader(grad);
         drawWave(canvas, w, h, waterY, amp, phase, wavePaint);

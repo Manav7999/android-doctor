@@ -24,7 +24,7 @@ public class ScoreRingView extends View {
 
     private float animatedScore = 0f;
     private int targetScore = 0;
-    private int arcColor = Color.parseColor("#FF7A18");
+    private int arcColor = Color.parseColor("#3B82F6");
     private String statusText = "Good Health";
     private String subText = "Your device is running smoothly";
     private ValueAnimator animator;
@@ -121,8 +121,8 @@ public class ScoreRingView extends View {
         // Gradient sweep arc
         int endCol = arcColor;
         int startCol = (arcColor == Color.parseColor("#4CAF50"))
-                ? Color.parseColor("#FF8A00")
-                : Color.parseColor("#E8431B");
+                ? Color.parseColor("#3B82F6")
+                : Color.parseColor("#1D4ED8");
         arcPaint.setShader(new LinearGradient(left, top, left + size, top + size, startCol, endCol, Shader.TileMode.CLAMP));
         float sweep = (animatedScore / 100f) * 360f;
         canvas.drawArc(oval, -90f, sweep, false, arcPaint);

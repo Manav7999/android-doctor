@@ -108,7 +108,7 @@ public class SplashActivity extends Activity {
             super(ctx);
             this.bgColor = bgColor;
             float d = ctx.getResources().getDisplayMetrics().density;
-            linePaint.setColor(Color.parseColor("#FF6B1A"));
+            linePaint.setColor(Color.parseColor("#3B82F6"));
             linePaint.setStyle(Paint.Style.STROKE);
             linePaint.setStrokeWidth(3.2f * d);
             linePaint.setStrokeJoin(Paint.Join.ROUND);
