@@ -643,6 +643,7 @@ main { position: relative; z-index: 1; padding-top: 68px; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 28px 6% 24px; gap: 32px; }
+  .ver-ticker { margin: 0 auto 16px; width: 100%; }
   .cta-row { justify-content: center; }
   .section { padding: 28px 6%; }
   .page-section { min-height: calc(100vh - 190px); padding-top: 28px; }
