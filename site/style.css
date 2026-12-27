@@ -173,168 +173,50 @@ main { position: relative; z-index: 1; padding-top: 68px; }
   margin-bottom: 14px;
 }
 
-/* Interactive Latest Version Pill & Popup */
-.version-pill {
+/* Simple continuous scrolling version ticker */
+.ver-ticker {
+  position: relative;
+  overflow: hidden;
+  max-width: 440px;
+  margin-bottom: 16px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(59, 130, 246, 0.28);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.28);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ver-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: verScroll 16s linear infinite;
+}
+.ver-ticker:hover .ver-ticker-track {
+  animation-play-state: paused;
+}
+.ver-ticker-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px 6px 8px;
-  margin-bottom: 18px;
-  border-radius: 999px;
-  border: 1px solid #1e3a8a;
-  background: #0f1b33;
-  color: #e8f1ff;
-  font-family: inherit;
+  white-space: nowrap;
   font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  color: #b6c8eb;
+  letter-spacing: 0.02em;
 }
-.version-pill:hover {
-  border-color: #3b82f6;
-  background: #14254a;
-  transform: translateY(-1px);
-}
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3b82f6;
-  position: relative;
-  flex-shrink: 0;
-}
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid #3b82f6;
-  animation: verPulse 1.8s ease-out infinite;
-}
-@keyframes verPulse {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-.ver-tag {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #1d4ed8;
-  color: #ffffff;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-.ver-arrow {
-  color: #60a5fa;
-  transition: transform 0.2s ease;
-}
-.version-pill:hover .ver-arrow {
-  transform: translateX(2px);
-}
-
-.ver-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  background: rgba(0, 0, 0, 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-.ver-modal.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-.ver-modal-card {
-  width: 100%;
-  max-width: 420px;
-  background: #141414;
-  border: 1.5px solid #262626;
-  border-radius: 22px;
-  padding: 22px;
-  transform: translateY(14px) scale(0.97);
-  transition: transform 0.22s ease;
-}
-.ver-modal.open .ver-modal-card {
-  transform: translateY(0) scale(1);
-}
-.ver-modal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.ver-modal-head h3 {
-  font-size: 1.35rem;
-  margin-top: 8px;
-  color: var(--text);
-}
-.ver-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid #2c2c30;
-  background: #1c1c1f;
-  color: var(--text);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.ver-close:hover {
-  border-color: #3b82f6;
-}
-.ver-specs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.ver-specs span {
-  background: #0d0d0d;
-  border: 1px solid #242428;
-  border-radius: 12px;
-  padding: 9px 8px;
-  text-align: center;
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-.ver-specs strong {
-  display: block;
-  font-size: 0.9rem;
+.ver-ticker-item strong {
   color: #e8f1ff;
+  font-weight: 700;
 }
-.ver-notes {
-  list-style: none;
-  margin: 0 0 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.ver-notes li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 0.88rem;
-  color: #cfcfd6;
-  line-height: 1.4;
-}
-.ver-notes li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
+.ticker-dot {
+  display: inline-block;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #3b82f6;
 }
-.ver-dl-btn {
-  width: 100%;
+@keyframes verScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 .hero h1 {
   font-size: clamp(2.2rem, 4.5vw, 3.45rem);

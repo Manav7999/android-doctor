@@ -311,26 +311,3 @@ if (pageLoader) {
   });
   setTimeout(hideLoader, 3000);
 }
-
-// Latest Version Pill & Release Popup (Home page)
-const versionPill = document.getElementById('versionPill');
-const verModal = document.getElementById('verModal');
-const verClose = document.getElementById('verClose');
-if (versionPill && verModal) {
-  const openModal = () => {
-    verModal.classList.add('open');
-    verModal.setAttribute('aria-hidden', 'false');
-  };
-  const closeModal = () => {
-    verModal.classList.remove('open');
-    verModal.setAttribute('aria-hidden', 'true');
-  };
-  versionPill.addEventListener('click', openModal);
-  if (verClose) verClose.addEventListener('click', closeModal);
-  verModal.addEventListener('click', (e) => {
-    if (e.target === verModal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && verModal.classList.contains('open')) closeModal();
-  });
-}
