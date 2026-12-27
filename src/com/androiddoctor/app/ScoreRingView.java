@@ -42,11 +42,11 @@ public class ScoreRingView extends View {
     private void init(Context context) {
         float d = context.getResources().getDisplayMetrics().density;
         trackPaint.setStyle(Paint.Style.STROKE);
-        trackPaint.setStrokeWidth(9f * d);
+        trackPaint.setStrokeWidth(16f * d);
         trackPaint.setColor(Color.parseColor("#242424"));
 
         arcPaint.setStyle(Paint.Style.STROKE);
-        arcPaint.setStrokeWidth(9f * d);
+        arcPaint.setStrokeWidth(16f * d);
         arcPaint.setStrokeCap(Paint.Cap.ROUND);
         arcPaint.setColor(arcColor);
 
@@ -110,7 +110,7 @@ public class ScoreRingView extends View {
         float w = getWidth();
         float h = getHeight();
         float d = getResources().getDisplayMetrics().density;
-        float size = Math.min(w, h) - 20f * d;
+        float size = Math.min(w, h) - 24f * d;
         float left = (w - size) / 2f;
         float top = (h - size) / 2f;
         oval.set(left, top, left + size, top + size);
@@ -118,12 +118,17 @@ public class ScoreRingView extends View {
         // Background track ring
         canvas.drawOval(oval, trackPaint);
 
-        // Gradient sweep arc
-        int endCol = arcColor;
-        int startCol = (arcColor == Color.parseColor("#4CAF50"))
-                ? Color.parseColor("#3B82F6")
-                : Color.parseColor("#1D4ED8");
-        arcPaint.setShader(new LinearGradient(left, top, left + size, top + size, startCol, endCol, Shader.TileMode.CLAMP));
+        // Liquid-matched gradient arc (frosted white-blue top -> royal blue -> deep navy)
+        arcPaint.setShader(new LinearGradient(
+                0, top, 0, top + size,
+                new int[] {
+                        Color.parseColor("#E8F1FF"),
+                        Color.parseColor("#3B82F6"),
+                        Color.parseColor("#1D4ED8"),
+                        Color.parseColor(lightMode ? "#60A5FA" : "#0B1A3D")
+                },
+                new float[] { 0.0f, 0.22f, 0.58f, 1.0f },
+                Shader.TileMode.CLAMP));
         float sweep = (animatedScore / 100f) * 360f;
         canvas.drawArc(oval, -90f, sweep, false, arcPaint);
         arcPaint.setShader(null);
